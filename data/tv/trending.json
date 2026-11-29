@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-28",
+  "fetchedAt": "2026-11-29",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -23,15 +23,15 @@
     },
     {
       "rank": 4,
-      "slug": "visionquest",
-      "title": "VisionQuest",
-      "url": "https://www.justwatch.com/us/tv-show/visionquest-1"
-    },
-    {
-      "rank": 5,
       "slug": "mobland",
       "title": "MobLand",
       "url": "https://www.justwatch.com/us/tv-show/mobland"
+    },
+    {
+      "rank": 5,
+      "slug": "visionquest",
+      "title": "VisionQuest",
+      "url": "https://www.justwatch.com/us/tv-show/visionquest-1"
     },
     {
       "rank": 6,
@@ -47,9 +47,9 @@
     },
     {
       "rank": 8,
-      "slug": "the-diplomat",
-      "title": "The Diplomat",
-      "url": "https://www.justwatch.com/us/tv-show/the-diplomat"
+      "slug": "the-lord-of-the-rings-the-rings-of-power",
+      "title": "The Lord of the Rings: The Rings of Power",
+      "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power"
     },
     {
       "rank": 9,
@@ -59,21 +59,21 @@
     },
     {
       "rank": 10,
-      "slug": "the-lord-of-the-rings-the-rings-of-power",
-      "title": "The Lord of the Rings: The Rings of Power",
-      "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power"
+      "slug": "the-diplomat",
+      "title": "The Diplomat",
+      "url": "https://www.justwatch.com/us/tv-show/the-diplomat"
     },
     {
       "rank": 11,
-      "slug": "crystal-lake",
-      "title": "Crystal Lake",
-      "url": "https://www.justwatch.com/us/tv-show/crystal-lake"
-    },
-    {
-      "rank": 12,
       "slug": "dexter-resurrection",
       "title": "Dexter: Resurrection",
       "url": "https://www.justwatch.com/us/tv-show/dexter-resurrection"
+    },
+    {
+      "rank": 12,
+      "slug": "12-12-12",
+      "title": "12 12 12",
+      "url": "https://www.justwatch.com/us/tv-show/12-12-12"
     }
   ]
 }
