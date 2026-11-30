@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-29",
+  "fetchedAt": "2026-11-30",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -11,15 +11,15 @@
     },
     {
       "rank": 2,
-      "slug": "nocturne",
-      "title": "Nocturne",
-      "url": "https://www.justwatch.com/us/tv-show/nocturne"
-    },
-    {
-      "rank": 3,
       "slug": "the-body",
       "title": "The Body",
       "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
+    },
+    {
+      "rank": 3,
+      "slug": "nocturne",
+      "title": "Nocturne",
+      "url": "https://www.justwatch.com/us/tv-show/nocturne"
     },
     {
       "rank": 4,
@@ -65,15 +65,15 @@
     },
     {
       "rank": 11,
-      "slug": "dexter-resurrection",
-      "title": "Dexter: Resurrection",
-      "url": "https://www.justwatch.com/us/tv-show/dexter-resurrection"
-    },
-    {
-      "rank": 12,
       "slug": "12-12-12",
       "title": "12 12 12",
       "url": "https://www.justwatch.com/us/tv-show/12-12-12"
+    },
+    {
+      "rank": 12,
+      "slug": "dexter-resurrection",
+      "title": "Dexter: Resurrection",
+      "url": "https://www.justwatch.com/us/tv-show/dexter-resurrection"
     }
   ]
 }
