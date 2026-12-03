@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02",
+  "fetchedAt": "2026-12-03",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -17,15 +17,15 @@
     },
     {
       "rank": 3,
-      "slug": "nocturne",
-      "title": "Nocturne",
-      "url": "https://www.justwatch.com/us/tv-show/nocturne"
-    },
-    {
-      "rank": 4,
       "slug": "mobland",
       "title": "MobLand",
       "url": "https://www.justwatch.com/us/tv-show/mobland"
+    },
+    {
+      "rank": 4,
+      "slug": "nocturne",
+      "title": "Nocturne",
+      "url": "https://www.justwatch.com/us/tv-show/nocturne"
     },
     {
       "rank": 5,
@@ -59,15 +59,15 @@
     },
     {
       "rank": 10,
-      "slug": "cupertino",
-      "title": "Cupertino",
-      "url": "https://www.justwatch.com/us/tv-show/cupertino"
-    },
-    {
-      "rank": 11,
       "slug": "12-12-12",
       "title": "12 12 12",
       "url": "https://www.justwatch.com/us/tv-show/12-12-12"
+    },
+    {
+      "rank": 11,
+      "slug": "cupertino",
+      "title": "Cupertino",
+      "url": "https://www.justwatch.com/us/tv-show/cupertino"
     },
     {
       "rank": 12,
