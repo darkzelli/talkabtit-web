@@ -1,0 +1,99 @@
+/* OBS overlays: transparent page, one widget at the top-left at its OBS
+   size. Colours are the extension's Twitch party palette. */
+html:has(.ov-root),
+html:has(.ov-root) body {
+  background: transparent !important;
+  margin: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ov-root {
+  --ov-accent: #9146FF;
+  --ov-accent-soft: #A970FF;
+  --ov-lilac: #C9A8FF;
+  --ov-lilac-pale: #E4D6FF;
+  --ov-gold: #FFB91F;
+  --ov-gold-pale: #FDD269;
+  --ov-panel: rgba(18, 19, 25, 0.92);
+  --ov-line: rgba(255, 255, 255, 0.1);
+  --ov-chip: #2A2D38;
+  --ov-dim: #9198A6;
+  --ov-soft: #C6CBD4;
+  font-family: var(--ov-body), Inter, system-ui, sans-serif;
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ov-stage {
+  transform-origin: top left;
+  transition: opacity 400ms ease;
+}
+.ov-stage.ov-hidden { opacity: 0; }
+
+.ov-panel {
+  border-radius: 18px;
+  background: var(--ov-panel);
+  border: 1px solid var(--ov-line);
+}
+.ov-panel.ov-purple { border-color: rgba(169, 112, 255, 0.35); }
+.ov-display { font-family: var(--ov-display), "Space Grotesk", sans-serif; }
+.ov-eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.14em; color: var(--ov-lilac); text-transform: uppercase; }
+.ov-num { font-variant-numeric: tabular-nums; }
+
+/* Host lockup — 640 × 110 */
+.ov-lockup { display: inline-flex; align-items: center; gap: 20px; padding: 18px 24px; }
+.ov-lockup-logo { height: 52px; width: auto; display: block; }
+.ov-divider { width: 1px; height: 52px; background: rgba(255, 255, 255, 0.14); }
+.ov-hosted { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ov-hosted-name { display: flex; align-items: center; gap: 8px; font-size: 26px; font-weight: 700; white-space: nowrap; }
+
+/* Pills — 220 × 56 */
+.ov-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 16px; font-weight: 600; white-space: nowrap;
+  background: var(--ov-panel);
+}
+.ov-pill.ov-synced { background: rgba(145, 70, 255, 0.22); border: 1px solid rgba(169, 112, 255, 0.5); color: var(--ov-lilac-pale); }
+.ov-pill.ov-paused { background: rgba(255, 185, 31, 0.16); border: 1px solid rgba(253, 210, 105, 0.55); color: var(--ov-gold-pale); }
+
+/* Now watching — 760 × 240 */
+.ov-now { width: 760px; height: 240px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 24px 28px; border-radius: 20px; }
+.ov-now-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ov-now-label { display: flex; align-items: center; gap: 10px; }
+.ov-chips { display: flex; gap: 8px; }
+.ov-chip { padding: 5px 12px; border-radius: 999px; background: var(--ov-chip); font-size: 14px; font-weight: 600; color: var(--ov-soft); white-space: nowrap; }
+.ov-chip.ov-chip-purple { background: rgba(145, 70, 255, 0.22); border: 1px solid rgba(169, 112, 255, 0.5); color: var(--ov-lilac-pale); }
+.ov-chip.ov-chip-gold { background: rgba(255, 185, 31, 0.16); border: 1px solid rgba(253, 210, 105, 0.55); color: var(--ov-gold-pale); }
+.ov-show { font-size: 44px; font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-ep { font-size: 22px; color: var(--ov-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-progress { display: flex; align-items: center; gap: 16px; font-size: 16px; }
+.ov-track { flex: 1; height: 8px; border-radius: 999px; background: var(--ov-chip); position: relative; }
+.ov-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--ov-accent); }
+.ov-knob { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #FFFFFF; border: 3px solid var(--ov-accent); box-sizing: border-box; }
+.ov-paused-fill { background: var(--ov-gold); }
+.ov-paused-knob { border-color: var(--ov-gold); }
+
+/* Up next — 360 × 96 */
+.ov-upnext { display: inline-flex; align-items: center; gap: 14px; padding: 16px 22px; border-radius: 16px; max-width: 344px; box-sizing: border-box; }
+.ov-upnext-label { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: var(--ov-gold-pale); }
+.ov-upnext-ep { font-size: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Watch along — 620 × 170 */
+.ov-along { display: inline-flex; align-items: center; gap: 20px; padding: 18px 18px 18px 26px; }
+.ov-along-url { font-size: 28px; font-weight: 700; white-space: nowrap; }
+.ov-along-url span { color: var(--ov-accent-soft); }
+.ov-along-sub { font-size: 16px; color: var(--ov-dim); }
+.ov-qr { padding: 8px; border-radius: 10px; background: #FFFFFF; line-height: 0; }
+
+/* Join banner — 1280 × 130 */
+.ov-banner { width: 1264px; display: flex; align-items: center; gap: 24px; padding: 18px 20px 18px 28px; box-sizing: border-box; }
+.ov-banner-logo { height: 44px; width: auto; }
+.ov-banner-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ov-banner-title { font-size: 26px; font-weight: 700; }
+.ov-banner-sub { font-size: 17px; color: var(--ov-soft); }
+.ov-banner-cta { padding: 14px 22px; border-radius: 12px; background: var(--ov-accent); font-size: 24px; font-weight: 700; white-space: nowrap; }
+
+/* Missing ?u= : a note for the streamer setting OBS up (never on stream once set). */
+.ov-setup { display: inline-block; padding: 14px 18px; border-radius: 12px; background: var(--ov-panel); color: var(--ov-soft); font-size: 15px; }

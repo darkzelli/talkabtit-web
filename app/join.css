@@ -1,0 +1,81 @@
+/* /p/<login>: a Twitch streamer's join page (rendered by the 404 page). */
+html[data-join] main.coming { display: none; }
+
+.join {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  box-sizing: border-box;
+}
+.join-inner {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.join-logo { height: 46px; width: auto; display: block; margin-bottom: 36px; }
+.join-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #E4D6FF;
+  background: rgba(145, 70, 255, 0.18);
+  border: 1px solid rgba(169, 112, 255, 0.5);
+  margin-bottom: 18px;
+}
+.join-eyebrow.join-live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #A970FF;
+  box-shadow: 0 0 8px #9146FF;
+}
+.join-title { font-size: clamp(30px, 6vw, 48px); line-height: 1.05; margin: 0 0 14px; }
+.join-sub { color: #C6CBD4; font-size: 17px; line-height: 1.5; margin: 0 0 26px; }
+.join-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+.join .btn-brand.join-cta {
+  background: linear-gradient(120deg, #A970FF, #9146FF 55%, #772CE8);
+  box-shadow: 0 8px 28px rgba(145, 70, 255, 0.4);
+}
+.join .btn-brand.join-cta:hover { box-shadow: 0 10px 34px rgba(145, 70, 255, 0.55); }
+.join-ghost {
+  color: #F2F4F8;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.join-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.join-steps li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #16181F;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.join-steps li div { display: flex; flex-direction: column; gap: 3px; }
+.join-steps b { font-size: 16px; }
+.join-steps span:not(.join-step-n) { color: #9198A6; font-size: 14.5px; }
+.join-step-n {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: #9146FF;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+.join-foot { margin: 24px 0 0; color: #9198A6; font-size: 14px; }
+.join-foot a { color: #C9A8FF; }

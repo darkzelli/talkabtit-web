@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JoinParty from "@/components/JoinParty";
+import "./join.css";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -8,9 +10,19 @@ export const metadata: Metadata = {
 // 404 wears the splash's outfit (dark base, ambient glow, display face).
 // The popcorn-bucket mark stands in for about's "o" — the same trick as the
 // wordmark, where the bucket spells "Abt".
+//
+// It is also a Twitch streamer's join link, /p/<login> (GitHub Pages serves
+// this page for every path it doesn't have): the inline script marks those
+// paths before anything paints, the 404 copy steps aside, and JoinParty
+// takes the page.
 export default function NotFound() {
   return (
     <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `if(/^\\/p\\/[A-Za-z0-9_]{1,25}\\/?$/.test(location.pathname))document.documentElement.setAttribute('data-join','');`,
+        }}
+      />
       <div className="glow" />
       <main className="coming">
         <div className="coming-inner">
@@ -36,6 +48,7 @@ export default function NotFound() {
           </a>
         </div>
       </main>
+      <JoinParty />
     </>
   );
 }

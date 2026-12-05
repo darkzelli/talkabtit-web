@@ -121,10 +121,12 @@ export default function RootLayout({
           {/* Reddit Ads pixel. A plain inline <script> (not next/script) so it
               sits in the static HTML where Reddit's pixel checker can see it,
               and so window.rdt exists before any click. PageVisit fires here;
-              Lead fires from the store-click listener below. */}
+              Lead fires from the store-click listener below. OBS stream
+              overlays (/overlay/) reload all night inside OBS and are never
+              a visit, so the pixel stays off there. */}
           <script
             dangerouslySetInnerHTML={{
-              __html: `!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=${REDDIT_PIXEL_ID}",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','${REDDIT_PIXEL_ID}');rdt('track','PageVisit');`,
+              __html: `if(location.pathname.indexOf('/overlay/')!==0){!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=${REDDIT_PIXEL_ID}",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','${REDDIT_PIXEL_ID}');rdt('track','PageVisit');}`,
             }}
           />
         </head>
@@ -144,7 +146,8 @@ export default function RootLayout({
           {`window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-DNQC3PZSS2');
+            // OBS stream overlays (/overlay/) are never a page view.
+            if (location.pathname.indexOf('/overlay/') !== 0) gtag('config', 'G-DNQC3PZSS2');
             // The site's one conversion: a click through to the Chrome Web
             // Store. Delegated so every store link — current and future — is
             // counted, tagged with which CTA sent it (data-cta on the link).
