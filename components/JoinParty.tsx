@@ -83,8 +83,8 @@ function JoinCard({ login }: { login: string }) {
           Add TalkAbtIt — it&rsquo;s free
         </a>
         {p.watchUrl && (
-          <a className="btn join-ghost" href={p.watchUrl} target="_blank" rel="noopener noreferrer">
-            Open on {p.service}
+          <a className="btn join-ghost" href={p.watchUrl} target="_blank" rel="noopener noreferrer" title={`Opens the episode on ${p.service}`}>
+            Join watch party
           </a>
         )}
       </div>

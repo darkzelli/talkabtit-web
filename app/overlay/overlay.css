@@ -2,13 +2,9 @@
    size. Colours are the extension's Twitch party palette. Only the bare
    overlay pages (.ov-page) turn the page transparent; the /streamers/
    previews reuse the widget styles on a normal page. */
-html:has(.ov-page),
-html:has(.ov-page) body {
-  background: transparent !important;
-  margin: 0;
-  overflow: hidden;
-  min-height: 0;
-}
+/* The page itself (transparent, no margin, clipped to the source) is set by
+   a plain <style> in app/overlay/layout.tsx: OBS's built-in browser can be
+   older than :has(), and a selector it can't read drops the whole rule. */
 
 .ov-root {
   --ov-accent: #9146FF;
@@ -93,11 +89,41 @@ html:has(.ov-page) body {
 .ov-banner { width: 1264px; display: flex; align-items: center; gap: 24px; padding: 18px 20px 18px 28px; box-sizing: border-box; }
 .ov-banner-logo { height: 44px; width: auto; }
 .ov-banner-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.ov-banner-title { font-size: 26px; font-weight: 700; }
-.ov-banner-sub { font-size: 17px; color: var(--ov-soft); }
+.ov-banner-title { font-size: 26px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-banner-sub { font-size: 17px; color: var(--ov-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ov-banner-cta { padding: 14px 22px; border-radius: 12px; background: var(--ov-accent); font-size: 24px; font-weight: 700; white-space: nowrap; }
 
 /* Missing ?u= : a note for the streamer setting OBS up (never on stream once set). */
 .ov-setup { display: inline-block; padding: 14px 18px; border-radius: 12px; background: var(--ov-panel); color: var(--ov-soft); font-size: 15px; }
 .ov-tab-note { max-width: 520px; margin: 16px; line-height: 1.5; }
 .ov-tab-note b { color: #FFFFFF; }
+
+/* Sample-data preview while there's no party: the widget at its real size
+   with a plain "Preview" under it (outside the OBS source, so only a tab shows it). */
+.ov-stage.ov-preview { position: relative; display: inline-block; vertical-align: top; }
+.ov-preview-tag { position: absolute; left: 0; top: calc(100% + 8px); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ov-dim); white-space: nowrap; }
+.ov-preview-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+.ov-preview-wrap .ov-tab-note { margin: 36px 0 0; padding: 0; background: none; border-radius: 0; }
+
+/* In OBS the widget fills its browser source exactly, whatever size it's
+   given, so the source's box in the scene is the widget with nothing spare.
+   ?scale= draws it bigger; the stage shrinks by the same factor first. */
+.ov-stage.ov-fit {
+  display: block;
+  width: calc(100vw / var(--ov-s, 1));
+  height: calc(100vh / var(--ov-s, 1));
+}
+.ov-stage.ov-fit > :not(.ov-preview-tag) {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.ov-stage.ov-fit > .ov-pill { justify-content: center; }
+.ov-stage.ov-fit > .ov-along { justify-content: space-between; }
+.ov-stage.ov-fit > .ov-upnext > div,
+.ov-stage.ov-fit > .ov-hosted { min-width: 0; }
+.ov-stage.ov-fit svg,
+.ov-stage.ov-fit img { flex-shrink: 0; }

@@ -379,8 +379,14 @@
 .wp-streamer-go {
   margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
   background: linear-gradient(135deg, #A970FF, #9146FF 55%, #772CE8); border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 15px; font-weight: 900; white-space: nowrap;
+  font-size: 15px; font-weight: 900; line-height: 1.25;
   box-shadow: 0 4px 16px rgba(145, 70, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  /* never wider than the card: on a narrow phone the label wraps instead */
+  max-width: 100%; box-sizing: border-box;
+}
+.wp-streamer-go svg { flex-shrink: 0; }
+@media (max-width: 400px) {
+  .wp-streamer-go { padding: 12px 18px; font-size: 14px; }
 }
 @media (max-width: 960px) {
   .wp-duo { grid-template-columns: 1fr; gap: 48px; }

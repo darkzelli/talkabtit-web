@@ -21,14 +21,10 @@ html[data-join] main.coming { display: none; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #E4D6FF;
-  background: rgba(145, 70, 255, 0.18);
-  border: 1px solid rgba(169, 112, 255, 0.5);
+  color: #A970FF;
   margin-bottom: 18px;
 }
 .join-eyebrow.join-live::before {

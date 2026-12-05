@@ -11,5 +11,13 @@ export const metadata: Metadata = {
 };
 
 export default function OverlayLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`ov-root ov-page ${overlayFontVars}`}>{children}</div>;
+  return (
+    <>
+      {/* Only overlay pages render this, so plain html/body selectors are
+          safe here and work in any OBS browser version (no :has()). The clip
+          is the whole source, not the widget's unscaled box (?scale=). */}
+      <style>{`html,body{background:transparent!important;margin:0!important;padding:0!important;overflow:hidden!important;min-height:0!important;height:100%!important}`}</style>
+      <div className={`ov-root ov-page ${overlayFontVars}`}>{children}</div>
+    </>
+  );
 }

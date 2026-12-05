@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   // resolve on ANY static host — plain nginx/Apache/GitHub Pages included, not
   // just those that rewrite /faq -> faq.html.
   trailingSlash: true,
+  // No "N" dev badge: it would land in OBS scenes pointed at `npm run dev`.
+  devIndicators: false,
 };
 
 export default nextConfig;
