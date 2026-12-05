@@ -56,8 +56,8 @@ export default function WatchPartyExplainer() {
     },
     {
       q: "Can I host my own watch party?",
-      a: <>Not yet. Parties are picked and scheduled by TalkAbtIT for now. If there&apos;s an episode you want the whole room for, tell us at <a href="mailto:support@talkabtit.app">support@talkabtit.app</a>.</>,
-      text: "Not yet. Parties are picked and scheduled by TalkAbtIT for now. If there's an episode you want the whole room for, tell us at support@talkabtit.app.",
+      a: <>If you stream on Twitch, yes: <a href="/streamers/">streamer watch parties</a> let you host for your chat, with free OBS overlays. Public parties are still picked and scheduled by TalkAbtIT — if there&apos;s an episode you want the whole room for, tell us at <a href="mailto:support@talkabtit.app">support@talkabtit.app</a>.</>,
+      text: "If you stream on Twitch, yes: streamer watch parties let you host for your chat, with free OBS overlays. Public parties are still picked and scheduled by TalkAbtIT — if there's an episode you want the whole room for, tell us at support@talkabtit.app.",
     },
   ];
 

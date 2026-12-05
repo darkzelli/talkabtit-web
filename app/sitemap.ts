@@ -75,6 +75,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: party ? 0.9 : 0.5,
     },
+    // Streamer watch parties: the explainer + OBS overlay setup.
+    {
+      url: `${SITE_URL}/streamers/`,
+      lastModified: "2026-12-05",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     {
       url: `${SITE_URL}/`,
       lastModified,

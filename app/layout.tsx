@@ -115,7 +115,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={displayFont.variable}>
+    // suppressHydrationWarning: the 404 page's inline script marks join
+    // links (/p/<login>) with data-join on <html> before React hydrates.
+    // It covers this element's own attributes only, not its children.
+    <html lang="en" className={displayFont.variable} suppressHydrationWarning>
       {REDDIT_PIXEL_ID && (
         <head>
           {/* Reddit Ads pixel. A plain inline <script> (not next/script) so it
