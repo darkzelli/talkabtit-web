@@ -8,7 +8,6 @@ import {
   fmtClock,
   partyPosition,
   useStreamerParty,
-  type StreamerParty,
 } from "@/lib/streamer-party";
 
 // /p/<twitch login>: a streamer's join link (shown on stream and in the QR
@@ -22,33 +21,12 @@ function loginFromPath(): string | null {
   return LOGIN_RE.test(login) ? login : null;
 }
 
-function Steps({ p }: { p: StreamerParty | null }) {
-  return (
-    <ol className="join-steps">
-      <li>
-        <span className="join-step-n">1</span>
-        <div>
-          <b>Add TalkAbtIt to Chrome</b>
-          <span>Free. It puts the party&rsquo;s chat next to your player.</span>
-        </div>
-      </li>
-      <li>
-        <span className="join-step-n">2</span>
-        <div>
-          <b>Open the episode{p ? ` on ${p.service}` : ""}</b>
-          <span>You watch on your own account — nobody streams the show.</span>
-        </div>
-      </li>
-      <li>
-        <span className="join-step-n">3</span>
-        <div>
-          <b>Hit play</b>
-          <span>TalkAbtIt keeps you synced with the host, pauses included.</span>
-        </div>
-      </li>
-    </ol>
-  );
-}
+// The homepage's How it works section explains the rest.
+const HowItWorks = () => (
+  <a className="join-how" href="/#how">
+    How it works?
+  </a>
+);
 
 function JoinCard({ login }: { login: string }) {
   const state = useStreamerParty(login);
@@ -78,7 +56,7 @@ function JoinCard({ login }: { login: string }) {
             {login} on Twitch
           </a>
         </div>
-        <Steps p={null} />
+        <HowItWorks />
       </>
     );
   }
@@ -110,7 +88,7 @@ function JoinCard({ login }: { login: string }) {
           </a>
         )}
       </div>
-      <Steps p={p} />
+      <HowItWorks />
       {p.hostUrl && (
         <p className="join-foot">
           The stream:{" "}

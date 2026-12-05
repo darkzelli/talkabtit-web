@@ -52,30 +52,7 @@ html[data-join] main.coming { display: none; }
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
-.join-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%; }
-.join-steps li {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  padding: 16px 18px;
-  border-radius: 16px;
-  background: #16181F;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.join-steps li div { display: flex; flex-direction: column; gap: 3px; }
-.join-steps b { font-size: 16px; }
-.join-steps span:not(.join-step-n) { color: #9198A6; font-size: 14.5px; }
-.join-step-n {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: #9146FF;
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-}
+.join-how { color: #C9A8FF; font-size: 16px; font-weight: 600; text-underline-offset: 3px; }
+.join-how:hover { color: #E4D6FF; }
 .join-foot { margin: 24px 0 0; color: #9198A6; font-size: 14px; }
 .join-foot a { color: #C9A8FF; }
