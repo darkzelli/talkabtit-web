@@ -105,11 +105,14 @@ function Stage({ step, fontClass }: { step: number; fontClass: string }) {
   return (
     <div className={`obs-mock obs-scene ov-root ${fontClass}`}>
       <div className="obs-scene-cam" aria-hidden="true" />
-      <div className="obs-scene-now">
-        <NowWatching p={SAMPLE} live now={0} />
-      </div>
-      <div className="obs-scene-along">
-        <WatchAlong login="yourname" />
+      {/* bottom-left stack: the QR card sitting right above Now watching */}
+      <div className="obs-scene-stack">
+        <div className="obs-scene-along">
+          <WatchAlong login="yourname" />
+        </div>
+        <div className="obs-scene-now">
+          <NowWatching p={SAMPLE} live now={0} />
+        </div>
       </div>
     </div>
   );
