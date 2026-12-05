@@ -56,10 +56,16 @@
 .st-src-title h3 { margin: 0; font-size: 18px; color: #fff; }
 .st-size { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #E4D6FF; background: rgba(145, 70, 255, 0.18); font-variant-numeric: tabular-nums; }
 .st-src-info p { margin: 0; color: var(--text-dim); font-size: 15px; line-height: 1.5; }
-.st-url {
-  display: block; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.05);
-  font-size: 12.5px; color: #C9A8FF; overflow-wrap: anywhere;
+.st-url-row { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); }
+.st-url { flex: 1; min-width: 0; font-size: 12.5px; color: #C9A8FF; overflow-wrap: anywhere; }
+.st-copy {
+  flex: none; margin-left: auto; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 800; color: #E4D6FF;
+  background: rgba(145, 70, 255, 0.2); border: 1px solid rgba(169, 112, 255, 0.45);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
+.st-copy:hover { background: rgba(145, 70, 255, 0.35); }
+.st-copied, .st-copied:hover { color: #fff; background: #9146FF; box-shadow: 0 0 14px rgba(145, 70, 255, 0.55); }
 
 /* "Put the party on your stream": the homepage How it works layout (.how-*)
    with the active step in purple and CSS remakes of OBS on the stage */
@@ -110,6 +116,7 @@
 .st-tips ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; color: #D9CCF2; font-size: 15px; line-height: 1.5; }
 .st-tips code { font-size: 13px; color: #fff; background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px; }
 .st-tips b { color: #fff; }
+.st-tips code.st-tip-url { display: block; margin-top: 8px; padding: 7px 10px; border-radius: 8px; color: #C9A8FF; background: rgba(0, 0, 0, 0.3); overflow-wrap: anywhere; }
 
 @media (max-width: 860px) {
   .st-svc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }

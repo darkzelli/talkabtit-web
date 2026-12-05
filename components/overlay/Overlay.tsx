@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { loginFromQuery, useStreamerParty, type StreamerParty } from "@/lib/streamer-party";
-import type { Widget } from "@/lib/overlay-widgets";
+import { WIDGET_INFO, type Widget } from "@/lib/overlay-widgets";
 import { HostLockup, HostStatus, JoinBanner, NowWatching, PartyCount, UpNext, WatchAlong } from "./Widgets";
 
 // One OBS browser source. Each shows the streamer's running Twitch watch
@@ -27,7 +27,12 @@ function shows(widget: Widget, status: string, p: StreamerParty | null): boolean
 export default function Overlay({ widget }: { widget: Widget }) {
   const [login, setLogin] = useState<string | null | undefined>(undefined);
   const [style, setStyle] = useState<CSSProperties>({});
+  // OBS's browser source exposes window.obsstudio. Outside OBS (someone
+  // opening the link in a tab to check it) an empty overlay explains itself
+  // instead of showing a blank page; inside OBS it stays invisible.
+  const [inObs, setInObs] = useState(true);
   useEffect(() => {
+    setInObs("obsstudio" in window);
     setLogin(loginFromQuery());
     const q = new URLSearchParams(window.location.search);
     const s: Record<string, string> = {};
@@ -52,6 +57,23 @@ export default function Overlay({ widget }: { widget: Widget }) {
   const p = state.party;
   const visible = shows(widget, state.status, p);
   const isLive = state.status === "live";
+  if (!visible && !inObs && state.status !== "loading") {
+    const name = WIDGET_INFO[widget].name;
+    const why =
+      state.status === "offline"
+        ? `${login} isn\u2019t hosting a Twitch watch party right now.`
+        : widget === "up-next"
+          ? "There\u2019s no next episode lined up."
+          : `${login}\u2019s party hasn\u2019t started yet.`;
+    return (
+      <div className="ov-setup ov-tab-note">
+        <b>{name}</b> overlay for <b>{login}</b>
+        <br />
+        Nothing to show: {why} It appears here, and in OBS, once the party is live. In OBS it stays invisible
+        until then, so you can leave it in your scene.
+      </div>
+    );
+  }
   return (
     <div className={`ov-stage${visible ? "" : " ov-hidden"}`} style={style} data-widget={widget} data-status={state.status}>
       {visible && p && (

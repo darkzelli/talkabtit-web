@@ -9,6 +9,7 @@ import { overlayFontVars } from "@/lib/overlay-fonts";
 import type { StreamerParty } from "@/lib/streamer-party";
 import { SAMPLE } from "@/components/overlay/sample";
 import ObsSetup from "@/components/ObsSetup";
+import CopyUrl from "@/components/CopyUrl";
 import { CHROME_STORE_URL, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
 import "@/components/tools.css";
 import "@/app/overlay/overlay.css";
@@ -236,7 +237,7 @@ export default function StreamersPage() {
                         </span>
                       </div>
                       <p>{info.about}</p>
-                      <code className="st-url">talkabtit.app/overlay/{w}/?u=yourname</code>
+                      <CopyUrl url={`https://talkabtit.app/overlay/${w}/?u=yourname`} />
                     </div>
                   </article>
                 );
@@ -248,8 +249,14 @@ export default function StreamersPage() {
               <h3>Good to know</h3>
               <ul>
                 <li>
-                  Add <code>&amp;scale=1.5</code> to a link to make an overlay bigger (set the source size to match), or{" "}
-                  <code>&amp;accent=ED3D23</code> to change the purple.
+                  <b>Bigger:</b> add <code>&amp;scale=1.5</code> to the end of a link, then multiply the source&apos;s width
+                  and height by the same amount (760 × 240 becomes 1140 × 360).
+                  <code className="st-tip-url">talkabtit.app/overlay/now-watching/?u=yourname&amp;scale=1.5</code>
+                </li>
+                <li>
+                  <b>Another colour:</b> add <code>&amp;accent=</code> and a hex colour without the #, to swap the purple
+                  for your channel&apos;s colour.
+                  <code className="st-tip-url">talkabtit.app/overlay/host/?u=yourname&amp;accent=ED3D23</code>
                 </li>
                 <li>
                   Something stuck? Right-click the source → <b>Refresh</b>, or tick &ldquo;Refresh browser when scene

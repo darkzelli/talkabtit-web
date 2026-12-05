@@ -99,3 +99,5 @@ html:has(.ov-page) body {
 
 /* Missing ?u= : a note for the streamer setting OBS up (never on stream once set). */
 .ov-setup { display: inline-block; padding: 14px 18px; border-radius: 12px; background: var(--ov-panel); color: var(--ov-soft); font-size: 15px; }
+.ov-tab-note { max-width: 520px; margin: 16px; line-height: 1.5; }
+.ov-tab-note b { color: #FFFFFF; }
