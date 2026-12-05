@@ -29,7 +29,7 @@ export default function WatchParties() {
             </svg>
             For Twitch streamers
           </span>
-          <strong className="wp-streamer-title">Host a watch party for your chat.</strong>
+          <strong className="wp-streamer-title">Watch live with your chat.</strong>
           <span className="wp-streamer-sub">
             Your viewers watch on their own accounts, synced to your player — pauses included. Free OBS overlays put the party on stream.
           </span>

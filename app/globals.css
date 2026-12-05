@@ -1413,25 +1413,21 @@ footer { border-top: 1px solid var(--hairline); padding: 52px 0 0; font-size: 14
 /* the nav CTA's short label only exists on small phones */
 .nav-cta-short { display: none; }
 
-/* Streamer watch parties: the Twitch glyph beside the CTA, glowing Twitch
-   purple (a slow pulse; still for reduced motion). */
-.nav-twitch {
-  flex: none; display: inline-flex; align-items: center; justify-content: center;
-  width: 38px; height: 38px; margin-right: -10px; border-radius: 10px;
-  color: #A970FF; text-decoration: none;
-  background: rgba(145, 70, 255, 0.12); border: 1px solid rgba(145, 70, 255, 0.45);
-  box-shadow: 0 0 14px rgba(145, 70, 255, 0.45);
-  filter: drop-shadow(0 0 6px rgba(145, 70, 255, 0.6));
+/* Streamer watch parties: the Twitch wordmark as the last nav link, sized to
+   the nav text and glowing Twitch purple (a slow pulse; still for reduced motion). */
+.nav-links a.nav-twitch, .nav-menu-panel a.nav-twitch { color: #A970FF; }
+.nav-twitch-mark {
+  display: block; height: 16px; width: auto;
+  filter: drop-shadow(0 0 2px rgba(145, 70, 255, 0.7)) drop-shadow(0 0 8px rgba(145, 70, 255, 0.4));
   animation: nav-twitch-glow 2.6s ease-in-out infinite;
-  transition: transform 0.15s ease, color 0.15s ease;
 }
-.nav-twitch:hover { color: #C9A8FF; transform: translateY(-1px); box-shadow: 0 0 22px rgba(145, 70, 255, 0.75); }
+.nav-links a.nav-twitch:hover, .nav-menu-panel a.nav-twitch:hover { color: #C9A8FF; }
+.nav-menu-panel .nav-twitch-mark { height: 17px; }
 @keyframes nav-twitch-glow {
-  0%, 100% { box-shadow: 0 0 10px rgba(145, 70, 255, 0.35); }
-  50% { box-shadow: 0 0 20px rgba(145, 70, 255, 0.75); }
+  0%, 100% { filter: drop-shadow(0 0 2px rgba(145, 70, 255, 0.55)) drop-shadow(0 0 6px rgba(145, 70, 255, 0.25)); }
+  50% { filter: drop-shadow(0 0 3px rgba(169, 112, 255, 0.85)) drop-shadow(0 0 12px rgba(145, 70, 255, 0.55)); }
 }
-@media (prefers-reduced-motion: reduce) { .nav-twitch { animation: none; } }
-@media (max-width: 860px) { .nav-twitch { margin-left: auto; margin-right: -4px; } }
+@media (prefers-reduced-motion: reduce) { .nav-twitch-mark { animation: none; } }
 
 /* phone-width CTA copy: nav shows "Get now", the banner button drops "— Free",
    so neither button wraps to two lines */

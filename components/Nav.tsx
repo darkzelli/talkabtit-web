@@ -10,6 +10,22 @@ function ExtensionIcon({ size }: { size: number }) {
   );
 }
 
+// The Twitch wordmark's letters (2019 logo) in one colour, for the nav link
+// to streamer watch parties (/streamers/). Glows Twitch purple (globals.css .nav-twitch).
+function TwitchWordmark() {
+  return (
+    <svg className="nav-twitch-mark" viewBox="20 20 1100 250.01" fill="currentColor" role="img" aria-label="Twitch">
+      <polygon points="170 170.01 100 170.01 100 190 170 190 170 270.01 60 270.01 20 230.01 20 20 100 20 100 90 170 90 170 170.01" />
+      <polygon points="470 270.01 230 270.01 190 230.01 190 90 270 90 270 190 290 190 290 90 370 90 370 190 390 190 390 90 470 90 470 270.01" />
+      <rect x="490" y="90" width="80" height="180" />
+      <rect x="490" y="20" width="80" height="50" />
+      <polygon points="740 170.01 670 170.01 670 190 740 190 740 270.01 630 270.01 590 230.01 590 20 670 20 670 90 740 90 740 170.01" />
+      <polygon points="920 170.01 840 170.01 840 190 920 190 920 270.01 800 270.01 760 230.01 760 130.01 800 90 920 90 920 170.01" />
+      <polygon points="1120 270.01 1040 270.01 1040 170.01 1020 170.01 1020 270.01 940 270.01 940 20 1020 20 1020 90 1080 90 1120 130.01 1120 270.01" />
+    </svg>
+  );
+}
+
 export default function Nav({ sub = false }: { sub?: boolean }) {
   // on sub-pages the section anchors have to jump back to the homepage first
   const base = sub ? "/" : "";
@@ -52,13 +68,10 @@ export default function Nav({ sub = false }: { sub?: boolean }) {
             </div>
           </details>
           <a href="/blog/">Blog</a>
+          <a className="nav-twitch" href="/streamers/" title="Streamer watch parties">
+            <TwitchWordmark />
+          </a>
         </div>
-        {/* Streamer watch parties: the Twitch glyph, glowing Twitch purple. */}
-        <a className="nav-twitch" href="/streamers/" aria-label="Streamer watch parties on Twitch" title="Streamer watch parties">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z" />
-          </svg>
-        </a>
         <a className="btn btn-brand btn-sm btn-icon" href={CHROME_STORE_URL} data-cta="nav" target="_blank" rel="noopener">
           <ExtensionIcon size={15} />
           <span className="nav-cta-full">Get TalkAbtIT</span>
@@ -94,6 +107,9 @@ export default function Nav({ sub = false }: { sub?: boolean }) {
             </div>
             <div className="nav-menu-group">
               <a href="/blog/">Blog</a>
+              <a className="nav-twitch" href="/streamers/" title="Streamer watch parties">
+                <TwitchWordmark />
+              </a>
             </div>
           </div>
         </details>

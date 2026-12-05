@@ -7,6 +7,8 @@ import { HostLockup, HostStatus, JoinBanner, NowWatching, PartyCount, TwitchGlyp
 import { WIDGETS, WIDGET_INFO, type Widget } from "@/lib/overlay-widgets";
 import { overlayFontVars } from "@/lib/overlay-fonts";
 import type { StreamerParty } from "@/lib/streamer-party";
+import { SAMPLE } from "@/components/overlay/sample";
+import ObsSetup from "@/components/ObsSetup";
 import { CHROME_STORE_URL, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
 import "@/components/tools.css";
 import "@/app/overlay/overlay.css";
@@ -32,27 +34,51 @@ function Arrow() {
   );
 }
 
-// A made-up party for the previews (pinned clock: the same on the server and in the browser).
-const SAMPLE: StreamerParty = {
-  hostLogin: "yourname",
-  hostName: "YourName",
-  hostUrl: "https://twitch.tv/yourname",
-  episodeId: "netflix:sample:sample",
-  service: "Netflix",
-  show: "Night Shift",
-  title: "The Long Hallway",
-  season: 2,
-  episode: 5,
-  watchUrl: null,
-  startsAt: -800_000,
-  endsAt: 3_000_000,
-  watching: 128,
-  runPosition: 2,
-  runCount: 6,
-  next: { show: "Night Shift", title: "Lights Out", season: 2, episode: 6 },
-  hostPb: { paused: false, pos: 794, at: 0 },
-  durationS: 2830,
-};
+// "Go live in a minute": the service pages' step layout, one glyph per step.
+const GO_LIVE: { title: string; body: React.ReactNode; icon: React.ReactNode }[] = [
+  {
+    title: "Link Twitch",
+    body: (
+      <>
+        In the TalkAbtIT pop-up, link your Twitch account. Hosting is invite-only for now —{" "}
+        <a href="mailto:support@talkabtit.app">ask for an invite</a>.
+      </>
+    ),
+    icon: <TwitchGlyph size={38} color="currentColor" />,
+  },
+  {
+    title: "Go live",
+    body: <>Open an episode and hit Go live in the pop-up. Turn on &ldquo;Keep the party going&rdquo; to binge.</>,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path fillRule="evenodd" d="M4 3.5h16A2.5 2.5 0 0 1 22.5 6v12a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 18V6A2.5 2.5 0 0 1 4 3.5Zm5.8 5v7l6.2-3.5-6.2-3.5Z" />
+      </svg>
+    ),
+  },
+  {
+    title: "Share your link",
+    body: (
+      <>
+        Viewers join at <b>talkabtit.app/p/yourname</b>, or scan the QR code on your stream.
+      </>
+    ),
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 3h8v8H3V3Zm2 2v4h4V5H5Zm8-2h8v8h-8V3Zm2 2v4h4V5h-4ZM3 13h8v8H3v-8Zm2 2v4h4v-4H5Zm8-2h3v3h-3v-3Zm5 0h3v3h-3v-3Zm-5 5h3v3h-3v-3Zm5 0h3v3h-3v-3ZM6 6h2v2H6V6Zm10 0h2v2h-2V6ZM6 16h2v2H6v-2Zm10-1h2v2h-2v-2Z" />
+      </svg>
+    ),
+  },
+  {
+    title: "Watch together",
+    body: <>Everyone stays at your spot. Your pause is their pause, and your Twitch chat shows up in the party.</>,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path fillRule="evenodd" d="M4 2.5h16A2.5 2.5 0 0 1 22.5 5v10a2.5 2.5 0 0 1-2.5 2.5H9.6L5 21.4v-3.9H4A2.5 2.5 0 0 1 1.5 15V5A2.5 2.5 0 0 1 4 2.5ZM7 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" />
+      </svg>
+    ),
+  },
+];
+
 const SAMPLE_PAUSED: StreamerParty = { ...SAMPLE, hostPb: { paused: true, pos: 794, at: 0 } };
 
 function Preview({ widget }: { widget: Widget }) {
@@ -147,7 +173,7 @@ export default function StreamersPage() {
               <TwitchGlyph size={16} /> Streamer watch parties
             </span>
             <h1 className="display">
-              Watch with your chat. <span className="st-accent">Pause for everyone.</span>
+              Your show, your chat, <span className="st-accent">one play button.</span>
             </h1>
             <p className="lede st-lede">
               Host a watch party for your Twitch community. Everyone plays the episode on their own account, synced to
@@ -166,37 +192,21 @@ export default function StreamersPage() {
 
         <section className="content">
           <div className="wrap">
-            <div className="st-head">
-              <span className="kicker">How it works</span>
-              <h2 className="display">Go live in a minute.</h2>
+            <h2 className="display st-how-title">Go live in a minute.</h2>
+            {/* four columns across, like the service pages: glyph on top,
+                then the STEP kicker, title and body */}
+            <div className="svc-steps st-svc-steps">
+              {GO_LIVE.map((s, i) => (
+                <div className="svc-step" key={s.title}>
+                  <div className="svc-step-icon st-step-icon" aria-hidden="true">
+                    {s.icon}
+                  </div>
+                  <span className="svc-step-kicker st-step-kicker">Step {i + 1}</span>
+                  <h3 className="display">{s.title}</h3>
+                  <p>{s.body}</p>
+                </div>
+              ))}
             </div>
-            <ol className="st-steps">
-              <li>
-                <span className="st-num" aria-hidden="true">1</span>
-                <h3>Link Twitch</h3>
-                <p>
-                  In the TalkAbtIT pop-up, link your Twitch account. Hosting is invite-only for now —{" "}
-                  <a href="mailto:support@talkabtit.app">ask for an invite</a>.
-                </p>
-              </li>
-              <li>
-                <span className="st-num" aria-hidden="true">2</span>
-                <h3>Go live</h3>
-                <p>Open an episode and hit Go live in the pop-up. Turn on &ldquo;Keep the party going&rdquo; to binge.</p>
-              </li>
-              <li>
-                <span className="st-num" aria-hidden="true">3</span>
-                <h3>Share your link</h3>
-                <p>
-                  Viewers join at <b>talkabtit.app/p/yourname</b> — or scan the QR code on your stream.
-                </p>
-              </li>
-              <li>
-                <span className="st-num" aria-hidden="true">4</span>
-                <h3>Watch together</h3>
-                <p>Everyone stays at your spot. Your pause is their pause, and your Twitch chat shows up in the party.</p>
-              </li>
-            </ol>
 
             <div className="st-head" id="obs">
               <span className="kicker">OBS overlays</span>
@@ -233,48 +243,23 @@ export default function StreamersPage() {
               })}
             </div>
 
-            <div className="st-head">
-              <span className="kicker">Adding them to OBS</span>
-              <h2 className="display">Copy, paste, size.</h2>
-            </div>
-            <div className="st-setup">
-              <ol className="st-setup-steps">
+            <ObsSetup fontClass={overlayFontVars} />
+            <div className="st-tips">
+              <h3>Good to know</h3>
+              <ul>
                 <li>
-                  <b>Copy a link.</b> Open the TalkAbtIT pop-up and expand <b>OBS overlays</b>. Each source has a Copy
-                  button and its size — your Twitch login is already in the link.
+                  Add <code>&amp;scale=1.5</code> to a link to make an overlay bigger (set the source size to match), or{" "}
+                  <code>&amp;accent=ED3D23</code> to change the purple.
                 </li>
                 <li>
-                  <b>Add a Browser source.</b> In OBS, under <b>Sources</b> click <b>+</b> → <b>Browser</b>, name it
-                  (&ldquo;TalkAbtIT Now watching&rdquo;) and click OK.
+                  Something stuck? Right-click the source → <b>Refresh</b>, or tick &ldquo;Refresh browser when scene
+                  becomes active&rdquo;.
                 </li>
                 <li>
-                  <b>Paste and size it.</b> Paste the link into <b>URL</b> and type the width and height shown. Leave the
-                  custom CSS as it is — the background is already transparent.
+                  Your join page lives at <b>talkabtit.app/p/yourname</b>: what you&apos;re watching, a button to open it on
+                  the right service and how to get the extension.
                 </li>
-                <li>
-                  <b>Place it.</b> Drag it where you want it in your scene. Repeat for each overlay you want.
-                </li>
-              </ol>
-              <div className="st-tips">
-                <h3>Good to know</h3>
-                <ul>
-                  <li>
-                    Overlays stay invisible until you go live, so you can leave them in your scene.
-                  </li>
-                  <li>
-                    Add <code>&amp;scale=1.5</code> to a link to make an overlay bigger (set the source size to match), or{" "}
-                    <code>&amp;accent=ED3D23</code> to change the purple.
-                  </li>
-                  <li>
-                    Something stuck? Right-click the source → <b>Refresh</b>, or tick &ldquo;Refresh browser when scene
-                    becomes active&rdquo;.
-                  </li>
-                  <li>
-                    Your join page lives at <b>talkabtit.app/p/yourname</b>: it shows what you&apos;re watching, a button
-                    to open it on the right service and how to get the extension.
-                  </li>
-                </ul>
-              </div>
+              </ul>
             </div>
 
             <div className="tool-sec" id="faq">
