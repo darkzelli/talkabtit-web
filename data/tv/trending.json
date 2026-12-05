@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04",
+  "fetchedAt": "2026-12-05",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -17,15 +17,15 @@
     },
     {
       "rank": 3,
-      "slug": "mobland",
-      "title": "MobLand",
-      "url": "https://www.justwatch.com/us/tv-show/mobland"
-    },
-    {
-      "rank": 4,
       "slug": "black-doves",
       "title": "Black Doves",
       "url": "https://www.justwatch.com/us/tv-show/black-doves"
+    },
+    {
+      "rank": 4,
+      "slug": "mobland",
+      "title": "MobLand",
+      "url": "https://www.justwatch.com/us/tv-show/mobland"
     },
     {
       "rank": 5,
@@ -65,15 +65,15 @@
     },
     {
       "rank": 11,
-      "slug": "yellowjackets",
-      "title": "Yellowjackets",
-      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
-    },
-    {
-      "rank": 12,
       "slug": "cupertino",
       "title": "Cupertino",
       "url": "https://www.justwatch.com/us/tv-show/cupertino"
+    },
+    {
+      "rank": 12,
+      "slug": "yellowjackets",
+      "title": "Yellowjackets",
+      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
     }
   ]
 }
