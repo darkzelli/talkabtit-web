@@ -20,7 +20,7 @@
 .st-live-link:hover { color: #fff; }
 .st-live-link svg { flex-shrink: 0; transition: transform 0.15s ease; }
 .st-live-link:hover svg { transform: translateX(2px); }
-.st-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #FF4D3A; box-shadow: 0 0 0 3px rgba(255, 77, 58, 0.22); flex: none; }
+.st-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #A970FF; box-shadow: 0 0 0 3px rgba(169, 112, 255, 0.25); flex: none; }
 .st-btn, .st-btn-ghost {
   display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px;
   font-size: 16px; font-weight: 800; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
