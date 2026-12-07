@@ -425,6 +425,7 @@ section .lede { color: var(--text-dim); font-size: 18px; margin-top: 16px; max-w
 
 /* ---- alternating feature rows (Teleparty-style) ---- */
 .features .wrap { display: flex; flex-direction: column; gap: 36px; }
+.feature-cta { margin-top: 28px; }
 .feature {
   display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
   padding: 44px 0;

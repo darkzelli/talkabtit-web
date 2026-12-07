@@ -23,9 +23,9 @@ export default function LiveNow({ kind }: { kind: PartyKind }) {
   const mine = live.filter((p) => p.kind === kind);
   const twitch = kind === "twitch";
   const n = mine.length;
-  const noun = twitch ? (n === 1 ? "streamer party" : "streamer parties") : n === 1 ? "public party" : "public parties";
+  const noun = twitch ? (n === 1 ? "streamer party" : "streamer parties") : n === 1 ? "TalkAbtIT party" : "TalkAbtIT parties";
   return (
-    <section className={`lp-now lp-now-${kind}`} aria-label={twitch ? "Live streamer parties" : "Live public parties"}>
+    <section className={`lp-now lp-now-${kind}`} aria-label={twitch ? "Live streamer parties" : "Live TalkAbtIT parties"}>
       <div className="lp-now-head">
         <span className="lp-now-pill">
           <span className="lp-now-dot" aria-hidden="true" />
@@ -42,7 +42,7 @@ export default function LiveNow({ kind }: { kind: PartyKind }) {
             </svg>
           )}
           <span className="lp-empty-text">
-            <strong>{twitch ? "No streamer parties live right now" : "No public party live right now"}</strong>
+            <strong>{twitch ? "No streamer parties live right now" : "No TalkAbtIT party live right now"}</strong>
             <span>
               {twitch ? (
                 <>They show up here the moment a streamer goes live. <a href="/streamers/">Host your own</a></>
