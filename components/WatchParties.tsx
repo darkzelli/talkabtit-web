@@ -1,11 +1,15 @@
 import { featuredParty, formatPartyStart, loadWatchParties, partyStatus } from "@/lib/watch-parties";
+import LiveNow from "./LiveNow";
 import "./watch-party.css";
+import "./live-parties.css";
 
 // Homepage watch-party section, two halves. Left: streamer watch parties
 // (the purple Twitch lockup), the whole card linking to /streamers/. Right:
 // the public parties — the lockup, one line on what a party is, the link to
 // the explainer at /watch-party/, and the live/next party as a card (or an
 // empty card when nothing is on the calendar), linking to /watch-party/schedule/.
+// Under each half, "Live now" (components/LiveNow.tsx): the parties of that
+// kind playing right now, read in the browser, with View all → /parties/.
 function Arrow() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -80,6 +84,9 @@ export default function WatchParties() {
             </span>
           </a>
         </div>
+
+        <LiveNow kind="twitch" />
+        <LiveNow kind="public" />
       </div>
     </section>
   );
