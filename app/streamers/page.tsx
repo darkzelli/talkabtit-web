@@ -188,6 +188,10 @@ export default function StreamersPage() {
                 Get TalkAbtIT — free
               </a>
             </div>
+            <a className="st-live-link" href="/parties/?type=twitch" data-cta="streamers-live-list">
+              <span className="st-live-dot" aria-hidden="true" />
+              See who&rsquo;s streaming a party right now <Arrow />
+            </a>
           </div>
         </header>
 
