@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08",
+  "fetchedAt": "2026-12-09",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -41,39 +41,39 @@
     },
     {
       "rank": 7,
-      "slug": "black-doves",
-      "title": "Black Doves",
-      "url": "https://www.justwatch.com/us/tv-show/black-doves"
-    },
-    {
-      "rank": 8,
-      "slug": "visionquest",
-      "title": "VisionQuest",
-      "url": "https://www.justwatch.com/us/tv-show/visionquest-1"
-    },
-    {
-      "rank": 9,
       "slug": "12-12-12",
       "title": "12 12 12",
       "url": "https://www.justwatch.com/us/tv-show/12-12-12"
     },
     {
-      "rank": 10,
+      "rank": 8,
       "slug": "dig",
       "title": "DIG",
       "url": "https://www.justwatch.com/us/tv-show/dig-2026"
     },
     {
-      "rank": 11,
+      "rank": 9,
       "slug": "yellowjackets",
       "title": "Yellowjackets",
       "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
     },
     {
-      "rank": 12,
+      "rank": 10,
       "slug": "the-gilded-age",
       "title": "The Gilded Age",
       "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
+    },
+    {
+      "rank": 11,
+      "slug": "black-doves",
+      "title": "Black Doves",
+      "url": "https://www.justwatch.com/us/tv-show/black-doves"
+    },
+    {
+      "rank": 12,
+      "slug": "visionquest",
+      "title": "VisionQuest",
+      "url": "https://www.justwatch.com/us/tv-show/visionquest-1"
     }
   ]
 }
