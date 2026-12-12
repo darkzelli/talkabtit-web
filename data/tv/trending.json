@@ -1,19 +1,19 @@
 {
-  "fetchedAt": "2026-12-11",
+  "fetchedAt": "2026-12-12",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
     {
       "rank": 1,
-      "slug": "from",
-      "title": "FROM",
-      "url": "https://www.justwatch.com/us/tv-show/from"
-    },
-    {
-      "rank": 2,
       "slug": "the-body",
       "title": "The Body",
       "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
+    },
+    {
+      "rank": 2,
+      "slug": "from",
+      "title": "FROM",
+      "url": "https://www.justwatch.com/us/tv-show/from"
     },
     {
       "rank": 3,
@@ -47,15 +47,15 @@
     },
     {
       "rank": 8,
-      "slug": "12-12-12",
-      "title": "12 12 12",
-      "url": "https://www.justwatch.com/us/tv-show/12-12-12"
-    },
-    {
-      "rank": 9,
       "slug": "yellowjackets",
       "title": "Yellowjackets",
       "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
+    },
+    {
+      "rank": 9,
+      "slug": "12-12-12",
+      "title": "12 12 12",
+      "url": "https://www.justwatch.com/us/tv-show/12-12-12"
     },
     {
       "rank": 10,
@@ -71,9 +71,9 @@
     },
     {
       "rank": 12,
-      "slug": "black-doves",
-      "title": "Black Doves",
-      "url": "https://www.justwatch.com/us/tv-show/black-doves"
+      "slug": "the-good-daughter",
+      "title": "The Good Daughter",
+      "url": "https://www.justwatch.com/us/tv-show/the-good-daughter"
     }
   ]
 }
