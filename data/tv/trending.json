@@ -1,19 +1,19 @@
 {
-  "fetchedAt": "2026-12-12",
+  "fetchedAt": "2026-12-13",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
     {
       "rank": 1,
-      "slug": "the-body",
-      "title": "The Body",
-      "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
-    },
-    {
-      "rank": 2,
       "slug": "from",
       "title": "FROM",
       "url": "https://www.justwatch.com/us/tv-show/from"
+    },
+    {
+      "rank": 2,
+      "slug": "the-body",
+      "title": "The Body",
+      "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
     },
     {
       "rank": 3,
@@ -23,15 +23,15 @@
     },
     {
       "rank": 4,
-      "slug": "mobland",
-      "title": "MobLand",
-      "url": "https://www.justwatch.com/us/tv-show/mobland"
-    },
-    {
-      "rank": 5,
       "slug": "nocturne",
       "title": "Nocturne",
       "url": "https://www.justwatch.com/us/tv-show/nocturne"
+    },
+    {
+      "rank": 5,
+      "slug": "mobland",
+      "title": "MobLand",
+      "url": "https://www.justwatch.com/us/tv-show/mobland"
     },
     {
       "rank": 6,
@@ -65,15 +65,15 @@
     },
     {
       "rank": 11,
-      "slug": "visionquest",
-      "title": "VisionQuest",
-      "url": "https://www.justwatch.com/us/tv-show/visionquest-1"
-    },
-    {
-      "rank": 12,
       "slug": "the-good-daughter",
       "title": "The Good Daughter",
       "url": "https://www.justwatch.com/us/tv-show/the-good-daughter"
+    },
+    {
+      "rank": 12,
+      "slug": "visionquest",
+      "title": "VisionQuest",
+      "url": "https://www.justwatch.com/us/tv-show/visionquest-1"
     }
   ]
 }
