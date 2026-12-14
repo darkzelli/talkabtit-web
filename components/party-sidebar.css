@@ -1,0 +1,144 @@
+/* PartySidebar.tsx: the extension's sidebar during a live party, mirrored
+   from content.css (.tbx-live header, .tbx-live-bar, the Live chat rows).
+   Theme tokens are the extension's --tbx-live-* (red; purple for Twitch). */
+.ps {
+  --red: #ED3D23; --deep: 38, 6, 5; --glow: 237, 61, 35; --head-end: 70, 12, 8;
+  --pale: #FFD9D3; --soft: #FFB4A8; --site: #FF9C8C; --name: #F1D4CE;
+  width: min(340px, 100%); margin: 0 auto; overflow: hidden; text-align: left;
+  border-radius: 20px; background: #0E0F14;
+  border: 1px solid rgba(var(--glow), 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 50px rgba(var(--glow), 0.18);
+}
+.ps-twitch {
+  --red: #9146FF; --deep: 18, 7, 38; --glow: 145, 70, 255; --head-end: 44, 16, 92;
+  --pale: #E4D6FF; --soft: #C9A8FF; --site: #B48CFF; --name: #DCCBFF;
+}
+.ps-top {
+  padding: 14px 14px 14px; text-align: center;
+  background: linear-gradient(180deg, rgba(var(--deep), 0.98), rgba(var(--head-end), 0.96));
+  border-bottom: 1px solid rgba(var(--glow), 0.45);
+  box-shadow: 0 8px 24px rgba(var(--glow), 0.18);
+}
+.ps-lockup-row { position: relative; display: flex; justify-content: center; align-items: center; min-height: 48px; }
+.ps-lockup { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: calc(100% - 72px); }
+.ps-lockup img { display: block; height: 42px; width: auto; max-width: 100%; }
+.ps-host-x { display: flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 900; color: #fff; text-shadow: 0 0 14px rgba(var(--glow), 0.7); }
+.ps-times { font-size: 15px; font-weight: 400; color: var(--soft); text-shadow: none; }
+.ps-x {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 10px; color: #F2F4F8;
+  background: rgba(var(--glow), 0.14); border: 1px solid rgba(var(--glow), 0.35);
+}
+.ps-flip {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--pale);
+  background: rgba(var(--glow), 0.14); border: 1px solid rgba(var(--glow), 0.35);
+}
+.ps-flip svg { width: 16px; height: 16px; }
+.ps-flip-dot { position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: #FF4D4D; }
+.ps-site { margin-top: 10px; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--site); }
+.ps-show { margin-top: 5px; font-size: 17px; font-weight: 900; line-height: 1.2; color: #fff; }
+.ps-ep { margin-top: 3px; font-size: 13px; font-weight: 700; color: var(--name); }
+.ps-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px;
+  margin-top: 10px; padding: 8px 10px 8px 12px; border-radius: 12px;
+  background: rgba(var(--glow), 0.16); border: 1px solid rgba(var(--glow), 0.45);
+}
+.ps-at { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--pale); white-space: nowrap; }
+.ps-at b { font-size: 14.5px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+.ps-watching { font-size: 11px; color: var(--soft); }
+.ps-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: ps-blink 1.4s ease-in-out infinite; }
+@keyframes ps-blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) { .ps-dot { animation: none; } }
+.ps-catch {
+  padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #fff; white-space: nowrap;
+  background: var(--red); box-shadow: 0 0 12px rgba(var(--glow), 0.5);
+}
+.ps-switches { flex: 1 0 100%; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.ps-switch, .ps-tw-toggle {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; color: #C6CBD4; white-space: nowrap;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ps-switch-on, .ps-tw-toggle { color: #F2F4F8; background: rgba(145, 70, 255, 0.18); border-color: rgba(169, 112, 255, 0.5); }
+.ps-mini { position: relative; width: 24px; height: 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); }
+.ps-mini::after { content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #F2F4F8; }
+.ps-switch-on .ps-mini, .ps-tw-toggle .ps-mini { background: #9146FF; }
+.ps-switch-on .ps-mini::after, .ps-tw-toggle .ps-mini::after { transform: translateX(10px); }
+
+.ps-feed { display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 14px; }
+.ps-feed-tools { display: flex; justify-content: flex-end; padding: 0 2px 4px; }
+.ps-row { display: flex; gap: 9px; padding: 8px 6px; }
+.ps-row + .ps-row { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.ps-row-twitch { border-radius: 10px; background: rgba(145, 70, 255, 0.07); }
+.ps-row-twitch + .ps-row, .ps-row + .ps-row-twitch { border-top-color: transparent; }
+.ps-av { width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.ps-av-twitch { background: rgba(145, 70, 255, 0.18); border: 1px solid rgba(145, 70, 255, 0.4); box-sizing: border-box; }
+.ps-main { flex: 1; min-width: 0; }
+.ps-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.ps-name { font-size: 11.5px; font-weight: 800; }
+.ps-chip {
+  font-size: 10px; font-weight: 500; font-variant-numeric: tabular-nums; padding: 1px 7px; border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.12);
+}
+.ps-clock { color: var(--pale); background: rgba(var(--glow), 0.16); }
+.ps-mod { font-size: 9px; font-weight: 900; letter-spacing: 0.06em; padding: 1px 6px; border-radius: 999px; color: #fff; background: linear-gradient(135deg, #A970FF, #9146FF 55%, #772CE8); }
+.ps-host-chip {
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 16px; border-radius: 5px; box-sizing: border-box;
+  background: rgba(145, 70, 255, 0.18); border: 1px solid #9146FF; box-shadow: 0 0 8px rgba(145, 70, 255, 0.45);
+}
+.ps-host-chip img { width: 13px; height: 13px; display: block; }
+.ps-body { margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: rgba(255, 255, 255, 0.92); }
+
+/* the section around it on /watch-party/ and /streamer-party/: a short
+   head on the left, the sidebar on the right */
+.ps-sec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; margin: 0 0 96px; }
+.ps-sec h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 0; color: #fff; }
+.ps-sec .lede { margin-top: 12px; }
+.ps-sec-red .kicker { color: #FF8A7A; }
+.ps-sec-twitch .kicker { color: #C9A8FF; }
+.ps-notes { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ps-notes li { position: relative; padding-left: 20px; color: var(--text-dim); font-size: 15.5px; line-height: 1.55; }
+.ps-notes li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; }
+.ps-sec-red .ps-notes li::before { background: #ED3D23; }
+.ps-sec-twitch .ps-notes li::before { background: #A970FF; }
+.ps-notes b { color: #fff; font-weight: 700; }
+@media (max-width: 860px) {
+  .ps-sec { grid-template-columns: 1fr; gap: 36px; }
+}
+
+/* the Twitch party's stream page: the screen button (solid while on), the
+   host's stream in a 16:9 box, and the slim party line under it */
+button.ps-flip { padding: 0; cursor: pointer; font: inherit; transition: background 0.15s ease, box-shadow 0.15s ease; }
+button.ps-flip:hover { background: rgba(var(--glow), 0.26); }
+.ps-flip.on, .ps-flip.on:hover { color: #fff; background: var(--red); border-color: var(--red); box-shadow: 0 0 12px rgba(var(--glow), 0.6); }
+.ps-flip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ps-stream-box {
+  position: relative; margin-top: 12px; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden;
+  border: 1px solid rgba(var(--glow), 0.45); background: #07050C;
+}
+.ps-stream-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ps-stream-live {
+  position: absolute; left: 8px; top: 8px; padding: 1px 6px; border-radius: 4px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: #fff; background: #EB0400;
+}
+.ps-stream-viewers {
+  position: absolute; left: 46px; top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 4px;
+  font-size: 10px; font-weight: 700; color: #fff; background: rgba(0, 0, 0, 0.55); font-variant-numeric: tabular-nums;
+}
+.ps-stream-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; min-height: 28px; }
+.ps-stream-tools .ps-at b { font-size: 13px; }
+.ps-sync { color: var(--soft); }
+.ps-pop {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700; color: var(--pale);
+  background: rgba(var(--glow), 0.16); border: 1px solid rgba(var(--glow), 0.4);
+}
+.ps-pop svg { width: 13px; height: 13px; }
+/* the screen button drawn inline in the notes, so people know what to click */
+.ps-inline-flip {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; margin: -2px 1px 0; vertical-align: middle; box-sizing: border-box;
+  border-radius: 7px; color: #fff; background: #9146FF; border: 1px solid #9146FF; box-shadow: 0 0 10px rgba(145, 70, 255, 0.55);
+}
+.ps-inline-flip svg { width: 13px; height: 13px; }
