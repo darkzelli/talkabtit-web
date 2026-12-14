@@ -10,10 +10,12 @@ import type { StreamerParty } from "@/lib/streamer-party";
 import { SAMPLE } from "@/components/overlay/sample";
 import ObsSetup from "@/components/ObsSetup";
 import CopyUrl from "@/components/CopyUrl";
+import PartySidebar from "@/components/PartySidebar";
 import { CHROME_STORE_URL, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
 import "@/components/tools.css";
 import "@/app/overlay/overlay.css";
 import "@/components/streamers.css";
+import "@/components/party-sidebar.css";
 
 // Streamer watch parties: a Twitch streamer hosts, their chat watches along
 // on their own accounts, synced to the host's player. This page explains it
@@ -22,7 +24,7 @@ export const metadata: Metadata = pageMeta({
   title: "Streamer Watch Parties on Twitch — OBS Overlays & Setup",
   description:
     "Host a TalkAbtIT watch party for your Twitch chat: everyone watches on their own account, synced to your player — pauses included. Free OBS browser sources and setup.",
-  path: "/streamers/",
+  path: "/streamer-party/",
   absoluteTitle: true,
   social: { description: "Your chat watches with you on their own accounts, synced to your player. Free OBS overlays." },
 });
@@ -151,13 +153,13 @@ export default function StreamersPage() {
       text: "Yes, for you and for your viewers. Everyone needs their own subscription to the streaming service and the free TalkAbtIT extension for Chrome.",
     },
   ];
-  const jsonLd = faqPageJsonLd(FAQS, `${SITE_URL}/streamers/#faq`);
+  const jsonLd = faqPageJsonLd(FAQS, `${SITE_URL}/streamer-party/#faq`);
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${SITE_URL}/` },
-      { "@type": "ListItem", position: 2, name: "Streamer watch parties", item: `${SITE_URL}/streamers/` },
+      { "@type": "ListItem", position: 2, name: "Streamer watch parties", item: `${SITE_URL}/streamer-party/` },
     ],
   };
 
@@ -211,6 +213,30 @@ export default function StreamersPage() {
                   <p>{s.body}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="ps-sec ps-sec-twitch">
+              <div>
+                <span className="kicker">In the sidebar</span>
+                <h2 className="display">What your viewers see beside the player.</h2>
+                <ul className="ps-notes">
+                  <li>
+                    Your party, with your name under the Watch Party logo. The{" "}
+                    <span className="ps-inline-flip" aria-label="screen button">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M2.5 4h11a1.5 1.5 0 0 1 1.5 1.5v6a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 11.5v-6A1.5 1.5 0 0 1 2.5 4z M5.5 15h5" />
+                        <path d="M6.8 6.6v3.8L10 8.5z" fill="currentColor" />
+                      </svg>
+                    </span>{" "}
+                    button switches between your live stream and the episode — try it on the example.
+                  </li>
+                  <li>
+                    <b>Follow host</b> pauses and plays with you. <b>Auto catch-up</b> jumps when you jump.
+                  </li>
+                  <li>Your Twitch chat shows up in the feed next to TalkAbtIT comments, with your camera tag and mod badges.</li>
+                </ul>
+              </div>
+              <PartySidebar kind="twitch" />
             </div>
 
             <div className="st-head" id="obs">

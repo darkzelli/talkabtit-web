@@ -77,8 +77,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Streamer watch parties: the explainer + OBS overlay setup.
     {
-      url: `${SITE_URL}/streamers/`,
-      lastModified: "2026-12-05",
+      url: `${SITE_URL}/streamer-party/`,
+      lastModified: "2026-12-08",
       changeFrequency: "monthly",
       priority: 0.8,
     },

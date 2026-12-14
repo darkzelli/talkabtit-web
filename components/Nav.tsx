@@ -11,7 +11,7 @@ function ExtensionIcon({ size }: { size: number }) {
 }
 
 // The Twitch wordmark's letters (2019 logo) in one colour, for the nav link
-// to streamer watch parties (/streamers/). Glows Twitch purple (globals.css .nav-twitch).
+// to streamer watch parties (/streamer-party/). Glows Twitch purple (globals.css .nav-twitch).
 function TwitchWordmark() {
   return (
     <svg className="nav-twitch-mark" viewBox="20 20 1100 250.01" fill="currentColor" role="img" aria-label="Twitch">
@@ -50,7 +50,7 @@ export default function Nav({ sub = false }: { sub?: boolean }) {
               <a href={`${base}#how`}>Overview</a>
               <a href="/demo/">Demo</a>
               <a href="/watch-party/">Watch parties</a>
-              <a href="/streamers/">Streamer parties</a>
+              <a href="/streamer-party/">Streamer parties</a>
               <a href="/support/">FAQ</a>
             </div>
           </details>
@@ -68,7 +68,7 @@ export default function Nav({ sub = false }: { sub?: boolean }) {
             </div>
           </details>
           <a href="/blog/">Blog</a>
-          <a className="nav-twitch" href="/streamers/" title="Streamer watch parties">
+          <a className="nav-twitch" href="/streamer-party/" title="Streamer watch parties">
             <TwitchWordmark />
           </a>
         </div>
@@ -96,7 +96,7 @@ export default function Nav({ sub = false }: { sub?: boolean }) {
               <a href={`${base}#how`}>Overview</a>
               <a href="/demo/">Demo</a>
               <a href="/watch-party/">Watch parties</a>
-              <a href="/streamers/">Streamer parties</a>
+              <a href="/streamer-party/">Streamer parties</a>
               <a href="/support/">FAQ</a>
             </div>
             <div className="nav-menu-group">
@@ -107,7 +107,7 @@ export default function Nav({ sub = false }: { sub?: boolean }) {
             </div>
             <div className="nav-menu-group">
               <a href="/blog/">Blog</a>
-              <a className="nav-twitch" href="/streamers/" title="Streamer watch parties">
+              <a className="nav-twitch" href="/streamer-party/" title="Streamer watch parties">
                 <TwitchWordmark />
               </a>
             </div>
