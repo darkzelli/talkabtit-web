@@ -1,4 +1,4 @@
-/* /streamers/: Twitch streamer watch parties — the watch-party page's
+/* /streamer-party/: Twitch streamer watch parties — the watch-party page's
    layout in Twitch purple, plus the OBS source previews. */
 .st-hero { background: linear-gradient(180deg, #160B26 0%, #0E0918 60%, var(--bg) 100%); border-bottom: 1px solid rgba(145, 70, 255, 0.3); }
 .st-logo { display: block; width: auto; height: clamp(52px, 6vw, 76px); margin-bottom: 26px; }

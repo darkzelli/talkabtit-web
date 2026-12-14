@@ -132,7 +132,7 @@ export default function PartiesBrowser() {
               <strong>Nothing live right now</strong>
               <span>
                 {type === "twitch" ? (
-                  <>Streamer parties show up here the moment a streamer goes live. <a href="/streamers/">Host your own</a></>
+                  <>Streamer parties show up here the moment a streamer goes live. <a href="/streamer-party/">Host your own</a></>
                 ) : (
                   <>See what&rsquo;s coming on the <a href="/watch-party/schedule/">watch party schedule</a>.</>
                 )}

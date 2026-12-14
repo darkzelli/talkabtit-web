@@ -45,7 +45,7 @@ export default function LiveNow({ kind }: { kind: PartyKind }) {
             <strong>{twitch ? "No streamer parties live right now" : "No TalkAbtIT party live right now"}</strong>
             <span>
               {twitch ? (
-                <>They show up here the moment a streamer goes live. <a href="/streamers/">Host your own</a></>
+                <>They show up here the moment a streamer goes live. <a href="/streamer-party/">Host your own</a></>
               ) : (
                 <>The next one lands on the calendar first. <a href="/watch-party/schedule/">See the schedule</a></>
               )}

@@ -4,7 +4,7 @@ import "./watch-party.css";
 import "./live-parties.css";
 
 // Homepage watch-party section, two halves. Left: streamer watch parties
-// (the purple Twitch lockup), the whole card linking to /streamers/. Right:
+// (the purple Twitch lockup), the whole card linking to /streamer-party/. Right:
 // the public parties — the lockup, one line on what a party is, the link to
 // the explainer at /watch-party/, and the live/next party as a card (or an
 // empty card when nothing is on the calendar), linking to /watch-party/schedule/.
@@ -25,7 +25,7 @@ export default function WatchParties() {
   return (
     <section id="watch-party" className="wp-band band">
       <div className="wrap wp-duo">
-        <a className="wp-streamer" href="/streamers/" data-cta="home-streamers">
+        <a className="wp-streamer" href="/streamer-party/" data-cta="home-streamers">
           <img className="wp-streamer-logo" src="/overlay/logo-full-watchparty-twitch.svg" alt="TalkAbtIT Watch Party for Twitch streamers" width={1230} height={317} />
           <span className="wp-streamer-kicker">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">

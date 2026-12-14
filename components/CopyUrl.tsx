@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// A URL in a code box with a Copy button at its right edge (/streamers/).
+// A URL in a code box with a Copy button at its right edge (/streamer-party/).
 // Copies the full https:// link; flips to "Copied" for a moment.
 export default function CopyUrl({ url }: { url: string }) {
   const [copied, setCopied] = useState(false);

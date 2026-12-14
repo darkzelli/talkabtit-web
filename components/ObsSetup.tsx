@@ -4,7 +4,7 @@ import { useState } from "react";
 import { NowWatching, WatchAlong } from "./overlay/Widgets";
 import { SAMPLE } from "./overlay/sample";
 
-// /streamers/ "adding them to OBS" walkthrough, built like the homepage's How
+// /streamer-party/ "adding them to OBS" walkthrough, built like the homepage's How
 // it works: the numbered step list on the left drives the stage on the right.
 // The stages are CSS remakes (the pop-up's OBS card, OBS's Sources menu, the
 // Browser source properties, a finished scene), not screenshots, so they

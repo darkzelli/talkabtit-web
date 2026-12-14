@@ -4,7 +4,7 @@ import Qr from "./Qr";
 import { episodeCode, fmtClock, partyDuration, partyPosition, type StreamerParty } from "@/lib/streamer-party";
 
 // The seven OBS browser-source widgets, shared by the live overlay pages
-// (/overlay/<widget>/) and the previews on /streamers/. Styles: app/overlay/overlay.css.
+// (/overlay/<widget>/) and the previews on /streamer-party/. Styles: app/overlay/overlay.css.
 
 export const JOIN_HOST = "talkabtit.app";
 
@@ -85,7 +85,7 @@ export function HostStatus({ p }: { p: StreamerParty }) {
   );
 }
 
-/// `now` pins the clock (the /streamers/ preview renders the same on the
+/// `now` pins the clock (the /streamer-party/ preview renders the same on the
 /// server and in the browser); the live overlay leaves it to the real clock.
 export function NowWatching({ p, live, now }: { p: StreamerParty; live: boolean; now?: number }) {
   const t = now ?? Date.now();

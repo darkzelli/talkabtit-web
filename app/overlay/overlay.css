@@ -1,6 +1,6 @@
 /* OBS overlays: transparent page, one widget at the top-left at its OBS
    size. Colours are the extension's Twitch party palette. Only the bare
-   overlay pages (.ov-page) turn the page transparent; the /streamers/
+   overlay pages (.ov-page) turn the page transparent; the /streamer-party/
    previews reuse the widget styles on a normal page. */
 /* The page itself (transparent, no margin, clipped to the source) is set by
    a plain <style> in app/overlay/layout.tsx: OBS's built-in browser can be
