@@ -10,6 +10,25 @@ import { useEffect, useRef, useState } from "react";
 
 export const SUPABASE_URL = "https://wgymjljqpclqfkioeajn.supabase.co";
 export const SUPABASE_ANON_KEY = "sb_publishable_AicrgG9jrQmNinvI8w4xFQ_PqIF7tqy";
+/** The Cloudflare party feed (talkabtit-realtime). */
+export const CF_FEED_URL = "wss://rt.talkabtit.app";
+
+/** Which feeds carry party events (0055). Before 0055: Supabase only. */
+async function partyFeed(): Promise<{ cloudflare: boolean; supabase: boolean }> {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_party_feed`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json" },
+      body: "{}",
+    });
+    if (!res.ok) return { cloudflare: false, supabase: true };
+    const rows = await res.json();
+    const r = Array.isArray(rows) ? rows[0] : rows;
+    return { cloudflare: r?.cloudflare === true, supabase: r?.supabase !== false };
+  } catch {
+    return { cloudflare: false, supabase: true };
+  }
+}
 
 export const LOGIN_RE = /^[a-z0-9_]{1,25}$/;
 
@@ -209,36 +228,78 @@ export function useStreamerParty(login: string | null, opts: { live?: boolean; p
     };
   }, [login, pollMs]);
 
-  // Realtime: the host's pause/resume on party:<episode_id>.
+  // Live feed: the host's pause/resume/jumps on party:<episode_id>. The
+  // Cloudflare party feed when the server publishes there (get_party_feed,
+  // 0055), Supabase Realtime while Cloudflare can't be reached or when it's
+  // switched off; never both once Cloudflare is up.
   const episodeId = state.party?.episodeId ?? null;
   useEffect(() => {
     if (!opts.live || !episodeId) return;
-    let rt: { join: (t: string, cb: (e: string, p: Record<string, unknown>) => void) => Promise<boolean>; close: () => void } | null = null;
+    type Feed = {
+      join: (t: string, cb: (e: string, p: Record<string, unknown>) => void) => Promise<boolean>;
+      leave: (t: string) => void;
+      close: () => void;
+    };
+    const topic = `party:${episodeId}`;
+    let sb: Feed | null = null;
+    let cf: Feed | null = null;
     let gone = false;
-    (async () => {
+
+    const onEvent = (event: string, payload: Record<string, unknown>) => {
+      if (event !== "host-playback" || !payload) return;
+      const pos = Number(payload.pos);
+      if (typeof payload.paused !== "boolean" || !Number.isFinite(pos)) return;
+      const p = partyRef.current;
+      if (!p || p.episodeId !== episodeId) return;
+      const endsAt = Date.parse(String(payload.ends_at));
+      const next: StreamerParty = {
+        ...p,
+        hostPb: { paused: payload.paused, pos, at: Date.now() },
+        endsAt: Number.isFinite(endsAt) && endsAt > p.endsAt ? endsAt : p.endsAt,
+      };
+      partyRef.current = next;
+      setState({ status: "live", party: next });
+    };
+
+    const joinSupabase = async () => {
+      if (sb || gone) return;
       await import("./tb-realtime.js");
+      if (gone || sb) return;
+      const TBRealtime = (self as unknown as { TBRealtime: new (u: string, k: string) => Feed }).TBRealtime;
+      sb = new TBRealtime(SUPABASE_URL, SUPABASE_ANON_KEY);
+      sb.join(topic, onEvent);
+    };
+    const leaveSupabase = () => {
+      sb?.close();
+      sb = null;
+    };
+
+    (async () => {
+      const feed = await partyFeed();
       if (gone) return;
-      const TBRealtime = (self as unknown as { TBRealtime: new (u: string, k: string) => typeof rt }).TBRealtime;
-      rt = new TBRealtime(SUPABASE_URL, SUPABASE_ANON_KEY);
-      rt?.join(`party:${episodeId}`, (event, payload) => {
-        if (event !== "host-playback" || !payload) return;
-        const pos = Number(payload.pos);
-        if (typeof payload.paused !== "boolean" || !Number.isFinite(pos)) return;
-        const p = partyRef.current;
-        if (!p || p.episodeId !== episodeId) return;
-        const endsAt = Date.parse(String(payload.ends_at));
-        const next: StreamerParty = {
-          ...p,
-          hostPb: { paused: payload.paused, pos, at: Date.now() },
-          endsAt: Number.isFinite(endsAt) && endsAt > p.endsAt ? endsAt : p.endsAt,
-        };
-        partyRef.current = next;
-        setState({ status: "live", party: next });
+      if (!feed.cloudflare) {
+        if (feed.supabase) joinSupabase();
+        return;
+      }
+      await import("./tb-party-socket.js");
+      if (gone) return;
+      const TBPartySocket = (self as unknown as {
+        TBPartySocket: new (base: string, o: { onStatus: (t: string, s: string) => void }) => Feed;
+      }).TBPartySocket;
+      cf = new TBPartySocket(CF_FEED_URL, {
+        onStatus: (_t, s) => {
+          if (s === "joined") leaveSupabase();
+          else if (feed.supabase) joinSupabase();
+        },
       });
+      const ok = await cf.join(topic, onEvent);
+      if (!ok && feed.supabase) joinSupabase();
     })();
+
     return () => {
       gone = true;
-      rt?.close();
+      cf?.close();
+      leaveSupabase();
     };
   }, [opts.live, episodeId]);
 
