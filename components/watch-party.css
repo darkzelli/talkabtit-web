@@ -242,30 +242,14 @@
   .wp-ext-btn { flex-basis: 100%; text-align: center; }
 }
 
-/* --- explainer: "how it works" as three numbered cards --- */
-.wp-how-head { max-width: 640px; margin-bottom: 28px; }
+/* --- explainer: "how it works" in the /streamer-party/ step columns
+   (.svc-steps): glyph, STEP kicker, title, body --- */
+.wp-how-head { max-width: 640px; margin-bottom: 0; }
 .wp-how-head .kicker { color: #FF8A7A; }
 .wp-how-head h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 0; color: #fff; }
-.wp-how { list-style: none; margin: 0 0 64px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.wp-how-step {
-  position: relative; padding: 26px 24px 28px; border-radius: 20px;
-  background: linear-gradient(135deg, rgba(237, 61, 35, 0.16), rgba(122, 21, 12, 0.28)), #150806;
-  border: 1px solid rgba(237, 61, 35, 0.35);
-}
-.wp-how-num {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-  font-family: var(--font-display), 'Arial Black', 'Helvetica Neue', sans-serif; font-size: 22px; color: #fff;
-  background: linear-gradient(135deg, #FF5A3C, #ED3D23 55%, #C4301A);
-  box-shadow: 0 4px 14px rgba(237, 61, 35, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-.wp-how-step h3 { margin: 20px 0 10px; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; color: #fff; }
-.wp-how-step p { margin: 0; font-size: 16px; line-height: 1.6; color: #F1D4CE; }
-.wp-how-step p a { color: #fff; }
-@media (max-width: 860px) {
-  .wp-how { grid-template-columns: 1fr; gap: 12px; }
-  .wp-how-step { padding: 22px 20px 24px; }
-  .wp-how-step h3 { margin-top: 16px; }
-}
+.wp-svc-steps { margin: 36px 0 96px; }
+.wp-step-icon, .wp-step-kicker { color: #FF5A3C; }
+.wp-svc-steps p a { color: #fff; }
 .wp-notes { margin-top: 40px; }
 
 /* other scheduled parties */
@@ -351,6 +335,47 @@
   border-top: 1px solid rgba(237, 61, 35, 0.35);
 }
 .wp-band-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(32px, 5vw, 72px); }
+/* two halves: streamer parties (purple, left) and public parties (red, right) */
+.wp-band { padding: clamp(88px, 10vw, 128px) 0; background: linear-gradient(90deg, #120A20 0%, #170812 45%, #1C0907 100%); }
+.wp-duo { max-width: 1260px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: stretch; }
+.wp-public { min-width: 0; display: flex; flex-direction: column; gap: 36px; justify-content: center; }
+.wp-public .wp-up { min-height: 220px; }
+.wp-streamer {
+  min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px;
+  padding: clamp(28px, 3.4vw, 44px); border-radius: 26px; text-decoration: none; color: #fff;
+  background: linear-gradient(135deg, rgba(145, 70, 255, 0.32), rgba(62, 22, 128, 0.55)), #140B22;
+  border: 1px solid rgba(169, 112, 255, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(145, 70, 255, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.wp-streamer:hover { transform: translateY(-2px); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), 0 0 48px rgba(145, 70, 255, 0.4); }
+.wp-streamer-logo { display: block; width: auto; height: clamp(56px, 5.8vw, 78px); margin-bottom: 8px; }
+.wp-streamer-kicker {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+  color: #E4D6FF; background: rgba(145, 70, 255, 0.25); border: 1px solid rgba(169, 112, 255, 0.5);
+}
+.wp-streamer-title {
+  font-family: var(--font-display), 'Arial Black', 'Helvetica Neue', sans-serif; font-weight: 400;
+  font-size: clamp(26px, 2.8vw, 36px); line-height: 1.08; letter-spacing: -0.01em;
+}
+.wp-streamer-sub { font-size: 17px; font-weight: 600; line-height: 1.5; color: #DCCDF7; max-width: 480px; }
+.wp-streamer-go {
+  margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
+  background: linear-gradient(135deg, #A970FF, #9146FF 55%, #772CE8); border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 15px; font-weight: 900; line-height: 1.25;
+  box-shadow: 0 4px 16px rgba(145, 70, 255, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  /* never wider than the card: on a narrow phone the label wraps instead */
+  max-width: 100%; box-sizing: border-box;
+}
+.wp-streamer-go svg { flex-shrink: 0; }
+@media (max-width: 400px) {
+  .wp-streamer-go { padding: 12px 18px; font-size: 14px; }
+}
+@media (max-width: 960px) {
+  .wp-duo { grid-template-columns: 1fr; gap: 48px; }
+  .wp-band { background: linear-gradient(180deg, #120A20 0%, #170812 45%, #1C0907 100%); }
+}
 .wp-band-copy { min-width: 0; }
 .wp-band-sub { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.5; letter-spacing: 0; color: #F1D4CE; max-width: 440px; }
 .wp-band-accent { color: #ED3D23; text-shadow: 0 0 34px rgba(237, 61, 35, 0.35); }

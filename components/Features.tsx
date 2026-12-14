@@ -112,7 +112,15 @@ function SpoilerPanelCard() {
   );
 }
 
-const FEATURES = [
+function Arrow() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+const FEATURES: { kicker: string; title: string; body: string; visual: React.ReactNode; cta?: { label: string; href: string } }[] = [
   {
     kicker: "Your favorite streaming sites",
     title: "Leave comments right on the page you're watching",
@@ -124,6 +132,7 @@ const FEATURES = [
     title: "Spoilers stay blurred until you're ready",
     body: "About to give something away? Hit the spoiler button and your comment sends blurred — readers tap to reveal it when they're ready.",
     visual: <SpoilerPanelCard />,
+    cta: { label: "Try the demo", href: "/demo/" },
   },
 ];
 
@@ -137,6 +146,11 @@ export default function Features() {
               <span className="kicker">{f.kicker}</span>
               <h2 className="display">{f.title}</h2>
               <p className="lede">{f.body}</p>
+              {f.cta && (
+                <a className="btn btn-white btn-icon feature-cta" href={f.cta.href} data-cta="feature-demo">
+                  {f.cta.label} <Arrow />
+                </a>
+              )}
             </div>
             <div className="feature-visual">{f.visual}</div>
           </div>

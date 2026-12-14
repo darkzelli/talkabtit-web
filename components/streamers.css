@@ -1,0 +1,148 @@
+/* /streamer-party/: Twitch streamer watch parties — the watch-party page's
+   layout in Twitch purple, plus the OBS source previews. */
+.st-hero { background: linear-gradient(180deg, #160B26 0%, #0E0918 60%, var(--bg) 100%); border-bottom: 1px solid rgba(145, 70, 255, 0.3); }
+.st-logo { display: block; width: auto; height: clamp(52px, 6vw, 76px); margin-bottom: 26px; }
+.st-kicker {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;
+  padding: 6px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #E4D6FF; background: rgba(145, 70, 255, 0.18); border: 1px solid rgba(169, 112, 255, 0.5);
+}
+.st-hero h1 { color: #fff; max-width: 820px; }
+.st-accent { color: #A970FF; text-shadow: 0 0 34px rgba(145, 70, 255, 0.45); }
+.st-lede { max-width: 640px; }
+.st-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+/* the list of streamers live now: /parties/ filtered to streamer parties */
+.st-live-link {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 22px;
+  font-size: 15px; font-weight: 800; color: #CDB6FF; text-decoration: none;
+}
+.st-live-link:hover { color: #fff; }
+.st-live-link svg { flex-shrink: 0; transition: transform 0.15s ease; }
+.st-live-link:hover svg { transform: translateX(2px); }
+.st-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #A970FF; box-shadow: 0 0 0 3px rgba(169, 112, 255, 0.25); flex: none; }
+.st-btn, .st-btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 999px;
+  font-size: 16px; font-weight: 800; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.st-btn {
+  color: #fff; background: linear-gradient(135deg, #A970FF, #9146FF 55%, #772CE8);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 6px 22px rgba(145, 70, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.st-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(145, 70, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.st-btn-ghost { color: #F2F4F8; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); }
+.st-btn-ghost:hover { transform: translateY(-1px); }
+
+.st-head { max-width: 680px; margin: 0 0 28px; }
+.st-head .kicker { color: #C9A8FF; }
+.st-head h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 0; color: #fff; }
+.st-head .lede { margin-top: 12px; }
+
+/* "Go live in a minute": the service pages' step columns (.svc-steps), four
+   across and in Twitch purple */
+.st-how-title { font-size: clamp(26px, 3.4vw, 36px); margin: 0; color: #fff; }
+.st-svc-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 36px 0 110px; gap: clamp(24px, 3vw, 44px); }
+.st-step-icon, .st-step-kicker { color: #A970FF; }
+.st-svc-steps p a { color: #fff; }
+.st-svc-steps b { color: #fff; font-weight: 700; }
+
+/* the source previews: the real widgets on a "transparent" checkerboard */
+.st-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 80px; }
+.st-src { min-width: 0; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #121319; border: 1px solid rgba(255, 255, 255, 0.08); }
+.st-src-wide { grid-column: span 2; }
+.st-src-frame {
+  display: flex; align-items: center; justify-content: center; min-height: 150px; padding: 22px; box-sizing: border-box;
+  background-color: #23252E;
+  background-image: repeating-conic-gradient(#2B2E38 0% 25%, transparent 0% 50%);
+  background-size: 24px 24px;
+  overflow: hidden;
+}
+.st-src-zoom { zoom: var(--zd); }
+.st-pair { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.st-src-info { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+.st-src-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.st-src-title h3 { margin: 0; font-size: 18px; color: #fff; }
+.st-size { flex: none; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #E4D6FF; background: rgba(145, 70, 255, 0.18); font-variant-numeric: tabular-nums; }
+.st-src-info p { margin: 0; color: var(--text-dim); font-size: 15px; line-height: 1.5; }
+.st-url-row { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.05); }
+.st-url { flex: 1; min-width: 0; font-size: 12.5px; color: #C9A8FF; overflow-wrap: anywhere; }
+.st-copy {
+  flex: none; margin-left: auto; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 800; color: #E4D6FF;
+  background: rgba(145, 70, 255, 0.2); border: 1px solid rgba(169, 112, 255, 0.45);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+.st-copy:hover { background: rgba(145, 70, 255, 0.35); }
+.st-copied, .st-copied:hover { color: #fff; background: #9146FF; box-shadow: 0 0 14px rgba(145, 70, 255, 0.55); }
+
+/* "Put the party on your stream": the homepage How it works layout (.how-*)
+   with the active step in purple and CSS remakes of OBS on the stage */
+.obs-how { margin-bottom: 28px; }
+.obs-how .kicker { color: #C9A8FF; }
+.obs-how h2 { font-size: clamp(26px, 3.4vw, 36px); margin: 0; color: #fff; }
+.obs-how .how-step-on, .obs-how .how-step-on:hover, .obs-how .how-step-title { color: #A970FF; }
+.obs-how .how-step-on .how-step-bar { background: #A970FF; }
+.obs-media { background: linear-gradient(160deg, #1A1428, #0D0A14); border-color: rgba(145, 70, 255, 0.3); }
+.obs-stage-item { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+.obs-mock { width: 100%; height: 100%; box-sizing: border-box; position: relative; overflow: hidden; font-size: 14px; }
+.obs-mock-center { display: grid; place-items: center; padding: 6%; }
+/* step 1: the pop-up's OBS overlays card */
+.obs-popup { width: min(360px, 88%); padding: 14px; border-radius: 14px; background: #16171D; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+.obs-popup-head { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+.obs-popup-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.obs-popup-name { flex: 1; color: #E6E8EE; font-weight: 600; }
+.obs-popup-size { color: var(--text-dim); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.obs-popup-copy { padding: 4px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 800; color: #E4D6FF; background: rgba(145, 70, 255, 0.2); border: 1px solid rgba(169, 112, 255, 0.45); }
+.obs-popup-copied { color: #fff; background: #9146FF; box-shadow: 0 0 16px rgba(145, 70, 255, 0.6); }
+/* step 2: OBS's Sources dock with the + menu open on Browser */
+.obs-mock-obs { background: #1E1F25; display: flex; align-items: flex-end; padding: 6%; gap: 0; }
+.obs-dock { position: relative; width: 46%; border-radius: 8px; background: #2B2C33; border: 1px solid #3A3B44; color: #D8DAE0; }
+.obs-dock-title { padding: 8px 12px; font-weight: 700; border-bottom: 1px solid #3A3B44; }
+.obs-dock-item { padding: 7px 12px; color: #B9BCC6; }
+.obs-dock-bar { display: flex; gap: 14px; padding: 6px 12px; border-top: 1px solid #3A3B44; color: #B9BCC6; }
+.obs-plus { color: #fff; font-weight: 800; padding: 0 6px; border-radius: 4px; background: rgba(145, 70, 255, 0.35); box-shadow: 0 0 12px rgba(145, 70, 255, 0.6); }
+.obs-menu { align-self: flex-end; margin: 0 0 30px -40%; width: 44%; padding: 5px; border-radius: 8px; background: #26272E; border: 1px solid #3F404A; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55); position: relative; z-index: 1; }
+.obs-menu-item { padding: 6px 10px; border-radius: 5px; color: #C9CCD5; }
+.obs-menu-on { background: #9146FF; color: #fff; font-weight: 700; }
+/* step 3: the Browser source properties */
+.obs-props { width: min(460px, 92%); padding: 16px; border-radius: 10px; background: #26272E; border: 1px solid #3F404A; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 9px; }
+.obs-props-title { color: #fff; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+.obs-field { display: grid; grid-template-columns: 86px minmax(0, 1fr); align-items: center; gap: 10px; color: #B9BCC6; font-size: 13px; }
+.obs-input { padding: 6px 9px; border-radius: 5px; background: #1B1C21; border: 1px solid #3A3B44; color: #E6E8EE; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.obs-input-on { border-color: #A970FF; box-shadow: 0 0 0 1px rgba(169, 112, 255, 0.35); }
+.obs-input-num { width: 64px; font-variant-numeric: tabular-nums; }
+.obs-input-dim { color: #7D818C; }
+.obs-props-ok { align-self: flex-end; margin-top: 4px; padding: 5px 18px; border-radius: 5px; background: #9146FF; color: #fff; font-weight: 700; font-size: 13px; }
+/* step 4: a finished scene with two overlays placed (the real widgets, shrunk) */
+.obs-scene { background: radial-gradient(120% 90% at 70% 30%, #2A1F45, #120E1C 70%); }
+.obs-scene-cam { position: absolute; right: 4%; top: 6%; width: 24%; aspect-ratio: 4 / 3; border-radius: 10px; background: linear-gradient(160deg, #3A3150, #221C30); border: 2px solid rgba(169, 112, 255, 0.5); }
+.obs-scene-stack { position: absolute; left: 4%; bottom: 6%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.obs-scene-now { zoom: 0.4; }
+.obs-scene-along { zoom: 0.4; }
+
+.st-tips { margin-bottom: 80px; padding: 22px 24px; border-radius: 20px; background: rgba(145, 70, 255, 0.1); border: 1px solid rgba(145, 70, 255, 0.35); }
+.st-tips h3 { margin: 0 0 12px; font-size: 18px; color: #fff; }
+.st-tips ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; color: #D9CCF2; font-size: 15px; line-height: 1.5; }
+.st-tips code { font-size: 13px; color: #fff; background: rgba(255, 255, 255, 0.08); padding: 1px 6px; border-radius: 6px; }
+.st-tips b { color: #fff; }
+.st-tips code.st-tip-url { display: block; margin-top: 8px; padding: 7px 10px; border-radius: 8px; color: #C9A8FF; background: rgba(0, 0, 0, 0.3); overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .st-svc-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .st-svc-steps { grid-template-columns: 1fr; gap: 40px; }
+  .obs-mock { font-size: 12px; }
+  .obs-scene-stack { left: 3%; bottom: 5%; gap: 5px; }
+  .obs-scene-now, .obs-scene-along { zoom: 0.26; }
+  .st-sources { grid-template-columns: 1fr; }
+  .st-src-wide { grid-column: auto; }
+  .st-src-frame { padding: 16px; min-height: 110px; }
+  .st-src-zoom { zoom: var(--zm); }
+}
+/* the homepage stage stretches every <img> to fill it (.how-media img);
+   the mock-ups' small icons keep their own size */
+.how-media.obs-media img { grid-area: auto; object-fit: contain; }
+.how-media.obs-media .obs-popup-head img { width: 18px; height: 18px; }
+.how-media.obs-media .ov-now-label img { width: 22px; height: 26px; }
