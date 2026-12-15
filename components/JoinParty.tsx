@@ -13,6 +13,14 @@ import {
 // /p/<twitch login>: a streamer's join link (shown on stream and in the QR
 // code). GitHub Pages serves 404.html for any path it doesn't have, so the
 // 404 page mounts this; it takes over only when the path is /p/<login>.
+/// The episode link plus #talkabtit-join=<login>: the extension reads it as
+/// the page loads and joins this streamer's party (not just the episode).
+function joinUrl(watchUrl: string, login: string): string {
+  const [base, hash] = watchUrl.split("#", 2);
+  const tag = `talkabtit-join=${encodeURIComponent(login.toLowerCase())}`;
+  return `${base}#${hash ? `${hash}&` : ""}${tag}`;
+}
+
 export const JOIN_PATH_RE = /^\/p\/([A-Za-z0-9_]{1,25})\/?$/;
 
 function loginFromPath(): string | null {
@@ -83,7 +91,7 @@ function JoinCard({ login }: { login: string }) {
           Add TalkAbtIt — it&rsquo;s free
         </a>
         {p.watchUrl && (
-          <a className="btn join-ghost" href={p.watchUrl} target="_blank" rel="noopener noreferrer" title={`Opens the episode on ${p.service}`}>
+          <a className="btn join-ghost" href={joinUrl(p.watchUrl, p.hostLogin)} target="_blank" rel="noopener noreferrer" title={`Opens the episode on ${p.service}`}>
             Join watch party
           </a>
         )}
