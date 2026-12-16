@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
+import CookieBanner from "@/components/CookieBanner";
+import { consentScript } from "@/lib/consent";
 import {
   SITE_URL,
   SITE_NAME,
@@ -119,23 +121,19 @@ export default function RootLayout({
     // links (/p/<login>) with data-join on <html> before React hydrates.
     // It covers this element's own attributes only, not its children.
     <html lang="en" className={displayFont.variable} suppressHydrationWarning>
-      {REDDIT_PIXEL_ID && (
-        <head>
-          {/* Reddit Ads pixel. A plain inline <script> (not next/script) so it
-              sits in the static HTML where Reddit's pixel checker can see it,
-              and so window.rdt exists before any click. PageVisit fires here;
-              Lead fires from the store-click listener below. OBS stream
-              overlays (/overlay/) reload all night inside OBS and are never
-              a visit, so the pixel stays off there. */}
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `if(location.pathname.indexOf('/overlay/')!==0){!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=${REDDIT_PIXEL_ID}",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','${REDDIT_PIXEL_ID}');rdt('track','PageVisit');}`,
-            }}
-          />
-        </head>
-      )}
+      <head>
+        {/* Cookie consent (lib/consent.ts): Google consent mode defaults to
+            denied and the Reddit Ads pixel loads only after the visitor
+            accepts in the cookie banner. A plain inline <script> (not
+            next/script) so it runs before gtag.js and the pixel snippet sits
+            in the static HTML where Reddit's pixel checker can see it.
+            PageVisit fires on load once consented; Lead fires from the
+            store-click listener below. */}
+        <script dangerouslySetInnerHTML={{ __html: consentScript(REDDIT_PIXEL_ID) }} />
+      </head>
       <body>
         {children}
+        <CookieBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -161,8 +159,8 @@ export default function RootLayout({
               gtag('event', 'store_click', {
                 cta_location: link.getAttribute('data-cta') || 'untagged'
               });
-              // Mirror the conversion to the Reddit pixel (when present) so
-              // Reddit Ads can attribute store clicks to the ad that sent them.
+              // Mirror the conversion to the Reddit pixel (loaded only after
+              // cookie consent) so Reddit Ads can attribute store clicks.
               if (window.rdt) window.rdt('track', 'Lead');
             });`}
         </Script>

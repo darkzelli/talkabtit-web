@@ -1388,7 +1388,14 @@ footer { border-top: 1px solid var(--hairline); padding: 52px 0 0; font-size: 14
 .footer-col li { margin-bottom: 9px; }
 .footer-col a { text-decoration: none; transition: color 0.15s ease; }
 .footer-col a:hover { color: var(--text); }
+.footer-linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; transition: color 0.15s ease; }
+.footer-linkbtn:hover { color: var(--text); }
 .footer-col p { font-size: 13px; }
+/* independence disclaimer: a full-width line under the link columns */
+.footer-legal {
+  max-width: 1080px; margin: 0 auto; padding: 18px 24px 28px;
+  border-top: 1px solid var(--hairline); font-size: 12.5px; line-height: 1.6; opacity: 0.8;
+}
 /* service-page link strip: label + pill links in one wrapping row above the
    link columns; pills echo the spoiler-chip styling from the player demo */
 .footer-svcs {
@@ -1414,21 +1421,29 @@ footer { border-top: 1px solid var(--hairline); padding: 52px 0 0; font-size: 14
 /* the nav CTA's short label only exists on small phones */
 .nav-cta-short { display: none; }
 
-/* Streamer watch parties: the Twitch wordmark as the last nav link, sized to
-   the nav text and glowing Twitch purple (a slow pulse; still for reduced motion). */
-.nav-links a.nav-twitch, .nav-menu-panel a.nav-twitch { color: #A970FF; }
-.nav-twitch-mark {
-  display: block; height: 16px; width: auto;
-  filter: drop-shadow(0 0 2px rgba(145, 70, 255, 0.7)) drop-shadow(0 0 8px rgba(145, 70, 255, 0.4));
-  animation: nav-twitch-glow 2.6s ease-in-out infinite;
+/* Streamer watch parties: the logo's pixel "WATCH PARTY" lettering as the last
+   nav link, sized to the nav text and slowly alternating between the Twitch
+   logo's purple and the regular logo's orange, with a pulsing Twitch-purple glow (both still for reduced motion). */
+.nav-links a.nav-wp, .nav-menu-panel a.nav-wp { color: #9146FF; animation: nav-wp-color 3s ease-in-out infinite alternate; }
+.nav-wp-mark {
+  display: block; height: 22px; width: auto;
+  filter: drop-shadow(0 0 2px rgba(145, 70, 255, 0.7)) drop-shadow(0 0 8px rgba(145, 70, 255, 0.45));
+  animation: nav-wp-glow 3s ease-in-out infinite alternate;
 }
-.nav-links a.nav-twitch:hover, .nav-menu-panel a.nav-twitch:hover { color: #C9A8FF; }
-.nav-menu-panel .nav-twitch-mark { height: 17px; }
-@keyframes nav-twitch-glow {
-  0%, 100% { filter: drop-shadow(0 0 2px rgba(145, 70, 255, 0.55)) drop-shadow(0 0 6px rgba(145, 70, 255, 0.25)); }
-  50% { filter: drop-shadow(0 0 3px rgba(169, 112, 255, 0.85)) drop-shadow(0 0 12px rgba(145, 70, 255, 0.55)); }
+.nav-menu-panel .nav-wp-mark { height: 24px; }
+.nav-links a.nav-wp:hover .nav-wp-mark, .nav-menu-panel a.nav-wp:hover .nav-wp-mark {
+  animation: none;
+  filter: drop-shadow(0 0 3px rgba(169, 112, 255, 0.95)) drop-shadow(0 0 14px rgba(145, 70, 255, 0.7));
 }
-@media (prefers-reduced-motion: reduce) { .nav-twitch-mark { animation: none; } }
+@keyframes nav-wp-glow {
+  0% { filter: drop-shadow(0 0 2px rgba(145, 70, 255, 0.55)) drop-shadow(0 0 6px rgba(145, 70, 255, 0.3)); }
+  100% { filter: drop-shadow(0 0 3px rgba(169, 112, 255, 0.9)) drop-shadow(0 0 12px rgba(145, 70, 255, 0.6)); }
+}
+@keyframes nav-wp-color {
+  0%, 30% { color: #9146FF; }
+  70%, 100% { color: #ED3D23; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-links a.nav-wp, .nav-menu-panel a.nav-wp, .nav-wp-mark { animation: none; } }
 
 /* phone-width CTA copy: nav shows "Get now", the banner button drops "— Free",
    so neither button wraps to two lines */
@@ -1634,4 +1649,33 @@ footer { border-top: 1px solid var(--hairline); padding: 52px 0 0; font-size: 14
 @media (max-width: 480px) {
   .unsub-row { flex-direction: column; }
   .unsub-row button { width: 100%; }
+}
+
+/* ---- cookie consent banner (components/CookieBanner.tsx) ---- */
+.cookie-banner {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50;
+  width: min(620px, calc(100% - 32px));
+  display: flex; align-items: center; gap: 18px;
+  padding: 16px 18px; border-radius: 16px;
+  /* the nav bar's near-black and hairline, a little more opaque so page
+     content scrolling behind doesn't show through the text */
+  background: rgba(15, 14, 14, 0.92);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--hairline);
+  font-size: 14px; line-height: 1.5; color: var(--text-dim);
+}
+.cookie-banner p { margin: 0; flex: 1; }
+.cookie-banner a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.cookie-actions { display: flex; gap: 10px; flex-shrink: 0; }
+/* Accept and Reject deliberately look identical: equal prominence. */
+.cookie-btn {
+  font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+  padding: 9px 20px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08); color: var(--text); border: 1px solid var(--hairline);
+  transition: background 0.15s ease;
+}
+.cookie-btn:hover { background: rgba(255, 255, 255, 0.16); }
+@media (max-width: 560px) {
+  .cookie-banner { flex-direction: column; align-items: stretch; gap: 12px; bottom: 16px; }
+  .cookie-actions .cookie-btn { flex: 1; }
 }
