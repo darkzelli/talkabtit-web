@@ -20,7 +20,7 @@ export default function TermsPage() {
           <div className="wrap">
             <span className="kicker">Legal</span>
             <h1 className="display">Terms of Service</h1>
-            <p className="updated">Last updated: August 5, 2026</p>
+            <p className="updated">Last updated: December 16, 2026</p>
           </div>
         </header>
 
@@ -67,8 +67,8 @@ export default function TermsPage() {
 
               <h2>3. Your account</h2>
               <p>
-                You create an account by signing in with your Google or GitHub
-                account — or with an email address and password — and
+                You create an account by signing in with your Google, GitHub,
+                or Twitch account — or with an email address and password — and
                 choosing a username. You are responsible for maintaining the
                 security of your account and for all activity that happens under
                 it. Please choose a username that isn&apos;t offensive,

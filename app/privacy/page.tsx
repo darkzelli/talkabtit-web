@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           <div className="wrap">
             <span className="kicker">Legal</span>
             <h1 className="display">Privacy Policy</h1>
-            <p className="updated">Last updated: August 26, 2026</p>
+            <p className="updated">Last updated: December 16, 2026</p>
           </div>
         </header>
 
@@ -50,13 +50,21 @@ export default function PrivacyPage() {
               <h3>Creating an account</h3>
               <p>
                 You create a TalkAbtIT account with an email address and
-                password, or by signing in with Google or GitHub. Either way,
-                we store your email
-                address and a unique account identifier; when you use Google
-                or GitHub, we receive your email address from them and never
-                see your password for those services. We also store the
+                password, or by signing in with Google, GitHub, or Twitch.
+                Either way, we store your email
+                address and a unique account identifier; when you use Google,
+                GitHub, or Twitch, we receive your email address from them and
+                never see your password for those services. We also store the
                 username you choose and any profile details or customization
                 you set.
+              </p>
+              <p>
+                You can also link a Twitch account to an existing TalkAbtIT
+                account, and unlink it at any time unless Twitch is how you
+                sign in. When you sign in with or link Twitch, we also receive
+                your Twitch username and account ID. If you host a streamer
+                watch party, your Twitch username appears in your party&apos;s
+                public join link and stream overlays.
               </p>
               <h3>Using the Service</h3>
               <p>
@@ -84,16 +92,54 @@ export default function PrivacyPage() {
                 the contents of your message, any attachments you send us, and
                 any other information you choose to provide.
               </p>
-              <h3>Cookies, automatic data collection, and related technologies</h3>
+              <h3 id="cookies">Cookies, automatic data collection, and related technologies</h3>
               <p>
                 When you visit the Service, we and our third-party service
                 providers receive and record information on server logs from
                 your browser — such as your IP address, browser type, and the
                 date and time of your visit. Our payment provider, Stripe, may
                 use cookies and similar technologies to process payments and to
-                detect and prevent fraud. We do not run third-party advertising
-                trackers on our website; the GIF picker&apos;s interaction with
+                detect and prevent fraud. The GIF picker&apos;s interaction with
                 Klipy is described in &quot;GIFs and advertising&quot; below.
+              </p>
+              <p>
+                On our website, talkabtit.app, we use two third-party tools
+                that set cookies, and only if you accept them in our cookie
+                banner:
+              </p>
+              <ul>
+                <li>
+                  <strong>Google Analytics</strong> shows us how visitors use
+                  the website — pages viewed, how visitors found us, approximate
+                  location, device and browser type — and counts clicks through
+                  to the Chrome Web Store. It sets the <code>_ga</code> and{" "}
+                  <code>_ga_*</code> cookies, which last up to two years. See{" "}
+                  <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                    Google&apos;s Privacy Policy
+                  </a>.
+                </li>
+                <li>
+                  <strong>The Reddit Pixel</strong> lets us measure whether our
+                  ads on Reddit bring people to the website and to the Chrome
+                  Web Store. Reddit receives page visits and Chrome Web Store
+                  clicks along with your IP address and browser information,
+                  and sets cookies such as <code>_rdt_uuid</code>, which lasts
+                  about 90 days. See{" "}
+                  <a href="https://www.reddit.com/policies/privacy-policy" target="_blank" rel="noopener noreferrer">
+                    Reddit&apos;s Privacy Policy
+                  </a>.
+                </li>
+              </ul>
+              <p>
+                Until you accept, the Reddit Pixel is not loaded at all, and
+                Google Analytics sets no cookies: it sends Google only limited
+                signals that a page was viewed, which are not tied to a cookie
+                identifier. We remember your choice in your browser&apos;s local
+                storage. You can change it at any time with the &quot;Cookie
+                settings&quot; link at the bottom of every page; if you
+                withdraw consent, we delete the Google Analytics and Reddit
+                cookies stored for our website. You can also block or delete
+                cookies in your browser settings.
               </p>
 
               <h2>Information we do not collect</h2>
@@ -114,6 +160,10 @@ export default function PrivacyPage() {
                 </li>
                 <li>To provide customization and other premium features.</li>
                 <li>To process payments and prevent fraud.</li>
+                <li>
+                  To understand how visitors use our website and to measure our
+                  advertising, if you accept cookies.
+                </li>
                 <li>
                   To maintain, secure, troubleshoot, and improve the Service.
                 </li>
@@ -138,10 +188,17 @@ export default function PrivacyPage() {
                 <li>
                   <strong>Service providers:</strong> we use trusted vendors to
                   host and operate the Service — including Supabase for
-                  authentication and database hosting, Google and GitHub for
-                  sign-in, and
+                  authentication and database hosting, Google, GitHub, and
+                  Twitch for sign-in, and
                   Stripe for payments. They process data on our behalf under their
                   own agreements.
+                </li>
+                <li>
+                  <strong>Analytics and advertising partners:</strong> if you
+                  accept cookies on our website, Google (Google Analytics) and
+                  Reddit (the Reddit Pixel) receive information about your visit
+                  as described in &quot;Cookies, automatic data collection, and
+                  related technologies&quot; above.
                 </li>
                 <li>
                   <strong>GIFs and ads:</strong> the GIF picker talks directly
@@ -217,7 +274,11 @@ export default function PrivacyPage() {
                 information we have collected about you; (ii) the right to
                 delete personal information we have collected from you; (iii)
                 the right to opt out of the sale or sharing of your personal
-                information — we do not sell your personal information; (iv)
+                information — we do not sell your personal information, but
+                the Reddit Pixel on our website, used to measure our ads, may
+                count as &quot;sharing&quot; under the CCPA; it is off unless
+                you accept cookies, and you can turn it off at any time with
+                &quot;Cookie settings&quot; at the bottom of every page; (iv)
                 the right to correct inaccurate personal information; and (v)
                 the right to non-discrimination for exercising your privacy
                 rights.
@@ -248,8 +309,10 @@ export default function PrivacyPage() {
                 and anti-money laundering requirements; and (iv){" "}
                 <strong>Consent</strong> — where we ask for your explicit
                 consent for specific processing activities, such as marketing
-                communications. You may withdraw your consent at any time by
-                contacting us at{" "}
+                communications and the analytics and advertising cookies on our
+                website. You may withdraw your consent to cookies at any time
+                with &quot;Cookie settings&quot; at the bottom of every page,
+                and to anything else by contacting us at{" "}
                 <a href="mailto:support@talkabtit.app">support@talkabtit.app</a>.
               </p>
 
