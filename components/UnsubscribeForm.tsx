@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { callRpc, isEmail } from "@/lib/forms";
 
-// Same formsubmit.co relay the mobile reminder uses (see MobileReminder.tsx):
-// the request lands in the support inbox as an "Unsubscribe request" email,
-// which is the do-not-email list — check it before any send. Nothing here
-// stops sends automatically; there's no mailing list to remove anyone from.
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/support@talkabtit.app";
+// Sets unsubscribed = true for this email in reminder_signups and
+// host_applications (submit_unsubscribe, migration 0061). Those tables are
+// who we email by hand, so skip any row where it's true. Used to be a
+// formsubmit.co email to support, which stopped answering in Dec 2026.
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -24,27 +24,13 @@ export default function UnsubscribeForm() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const address = email.trim();
-    if (!address) return;
+    if (!isEmail(address)) {
+      setStatus("error");
+      return;
+    }
     setStatus("sending");
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          email: address,
-          request: "Unsubscribe from all TalkAbtIT emails",
-          _subject: "Unsubscribe request",
-          _template: "table",
-        }),
-      });
-      // FormSubmit answers 200 even when it drops the submission, so the body
-      // is the real verdict (same reasoning as MobileReminder).
-      const body: { success?: string; message?: string } | null = await res
-        .json()
-        .catch(() => null);
-      if (!res.ok || body?.success !== "true") {
-        throw new Error(body?.message ?? String(res.status));
-      }
+      await callRpc("submit_unsubscribe", { p_email: address });
       setStatus("sent");
     } catch {
       setStatus("error");

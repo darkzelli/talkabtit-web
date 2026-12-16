@@ -1,0 +1,107 @@
+/* /streamer-party/: the first screen (hero + supported platforms) and the
+   "Apply to host" section below it (HostApplyForm). Twitch purple like the
+   rest of streamers.css; the fields sit straight on the page, no card. */
+
+/* hero + platforms fill the first screen; the form starts below the fold
+   (64px = the sticky nav) */
+.st-fold { min-height: calc(100svh - 64px); display: flex; flex-direction: column; }
+.st-fold .st-hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 64px; }
+.st-fold .st-hero > .wrap { width: 100%; }
+
+/* supported platforms strip */
+.st-platforms { padding: 36px 0 40px; border-bottom: 1px solid var(--hairline); text-align: center; }
+.st-plat-kicker { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #E4D6FF; margin-bottom: 20px; }
+.st-plat-row { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+.st-plat { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--hairline); }
+.st-plat-on { background: rgba(145, 70, 255, 0.12); border-color: rgba(169, 112, 255, 0.45); }
+.st-plat-logo { width: 26px; height: 26px; flex: none; display: block; }
+.st-plat-soon .st-plat-logo { filter: grayscale(0.85); opacity: 0.55; }
+.st-plat-name { font-weight: 800; font-size: 15px; color: #fff; }
+.st-plat-soon .st-plat-name { color: var(--text-dim); }
+.st-plat-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; color: var(--text-dim); border: 1px solid rgba(255, 255, 255, 0.14); white-space: nowrap; }
+.st-plat-on .st-plat-tag { color: #fff; background: #9146FF; border-color: transparent; }
+.st-plat-note { margin: 18px auto 0; max-width: 520px; font-size: 12.5px; color: #6F7482; }
+
+/* the apply section */
+.st-apply { padding: 72px 0 76px; border-bottom: 1px solid var(--hairline); background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(145, 70, 255, 0.12), transparent 70%), var(--bg); scroll-margin-top: 64px; }
+.ha-form, .ha-done { max-width: 820px; margin: 0 auto; }
+.ha-head { display: grid; gap: 6px; justify-items: center; text-align: center; margin-bottom: 32px; }
+.ha-head h2 { font-size: 22px; color: #fff; margin: 0; }
+.ha-head p { font-size: 14px; color: var(--text-dim); margin: 0; }
+
+.ha-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+.ha-span { grid-column: 1 / -1; }
+.ha-field { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.ha-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.ha-field label { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #E4D6FF; }
+
+.ha-input { display: flex; align-items: center; height: 52px; min-width: 0; background: #1D1033; border: 1px solid rgba(169, 112, 255, 0.32); border-radius: 12px; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s; }
+.ha-input:hover { background: #231340; }
+.ha-input:focus-within { border-color: #A970FF; box-shadow: 0 0 0 3px rgba(145, 70, 255, 0.3); }
+.ha-input.ha-bad { border-color: var(--red); box-shadow: 0 0 0 3px rgba(237, 61, 35, 0.22); }
+.ha-pre { padding-left: 15px; color: #CDB6FF; opacity: 0.8; font-size: 15px; white-space: nowrap; }
+.ha-input input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; color: #fff; font-family: inherit; font-size: 16px; font-weight: 600; padding: 0 14px 0 3px; }
+.ha-input input:first-child { padding-left: 15px; }
+.ha-input input::placeholder { color: #6E5C8E; font-weight: 500; }
+.ha-err { font-size: 13px; color: #FF8A75; }
+.ha-send-err { text-align: center; margin: 14px 0 0; }
+
+/* sliders: white fill, and a white circle the same color as the fill */
+.ha-readout { display: flex; align-items: baseline; gap: 8px; }
+.ha-num { font-family: var(--font-display), 'Arial Black', sans-serif; font-size: 30px; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.ha-unit { color: var(--text-dim); font-size: 14px; }
+.ha-tier { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #CDB6FF; white-space: nowrap; }
+.ha-range { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 4px 0 0; background: transparent; cursor: pointer; }
+.ha-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(90deg, #fff var(--p), rgba(169, 112, 255, 0.22) var(--p)); }
+.ha-range::-moz-range-track { height: 6px; border-radius: 999px; background: rgba(169, 112, 255, 0.22); }
+.ha-range::-moz-range-progress { height: 6px; border-radius: 999px; background: #fff; }
+.ha-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); transition: transform 0.12s; }
+.ha-range::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 0; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45); }
+.ha-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.ha-range:focus-visible { outline: none; }
+.ha-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px rgba(169, 112, 255, 0.6); }
+.ha-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 5px rgba(169, 112, 255, 0.6); }
+/* each label sits under the thumb's center for its value (thumb is 20px) */
+.ha-ticks { position: relative; height: 16px; font-size: 11px; color: #7A6A98; font-variant-numeric: tabular-nums; }
+.ha-ticks span { position: absolute; top: 0; left: calc(10px + var(--t) * (100% - 20px)); transform: translateX(-50%); white-space: nowrap; }
+.ha-ticks span:first-child { transform: translateX(-10px); }
+.ha-ticks span:last-child { transform: translateX(calc(-100% + 10px)); }
+
+/* handle: the input, or the get-started steps */
+.ha-swap { justify-self: start; background: none; border: 0; padding: 0; font: inherit; font-size: 13.5px; font-weight: 700; color: #CDB6FF; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(205, 182, 255, 0.4); }
+.ha-swap:hover { color: #fff; }
+.ha-swap:focus-visible { outline: 2px solid #A970FF; outline-offset: 3px; border-radius: 4px; }
+.ha-getstarted { display: grid; gap: 10px; padding: 14px 15px; background: #1D1033; border: 1px solid rgba(169, 112, 255, 0.32); border-radius: 12px; }
+.ha-getstarted ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; counter-reset: ha; }
+.ha-getstarted li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; font-size: 14px; counter-increment: ha; }
+.ha-getstarted li::before { content: counter(ha); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #160B26; background: #fff; }
+.ha-getstarted b { color: #fff; }
+.ha-gs-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ha-mini { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; text-decoration: none; }
+.ha-mini-white { color: #160B26; background: #fff; }
+.ha-mini-ghost { color: var(--text); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.18); }
+
+.ha-ctas { justify-content: center; margin-top: 36px; }
+.ha-ctas button.st-btn { cursor: pointer; font-family: inherit; }
+.ha-ctas button.st-btn:disabled { opacity: 0.7; cursor: progress; transform: none; }
+
+/* bots fill this, people never see it */
+.ha-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* sent state, in place of the fields */
+.ha-done { display: grid; gap: 14px; justify-items: center; text-align: center; max-width: 640px; }
+.ha-done-row { display: flex; align-items: center; gap: 12px; }
+.ha-done-badge { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #772CE8; }
+.ha-done h2 { font-size: 22px; color: #fff; margin: 0; }
+.ha-done p { color: var(--text-dim); margin: 0; }
+.ha-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ha-chip { font-size: 13.5px; padding: 6px 12px; border-radius: 999px; background: #1D1033; border: 1px solid rgba(169, 112, 255, 0.32); color: #E4D6FF; overflow-wrap: anywhere; }
+.ha-chip b { color: #fff; }
+.ha-done .ha-ctas { margin-top: 6px; align-items: center; }
+
+@media (max-width: 720px) {
+  .ha-grid { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ha-input, .ha-range::-webkit-slider-thumb { transition: none; }
+}
