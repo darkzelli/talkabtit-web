@@ -11,11 +11,13 @@ import { SAMPLE } from "@/components/overlay/sample";
 import ObsSetup from "@/components/ObsSetup";
 import CopyUrl from "@/components/CopyUrl";
 import PartySidebar from "@/components/PartySidebar";
-import { CHROME_STORE_URL, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
+import HostApplyForm from "@/components/HostApplyForm";
+import { SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
 import "@/components/tools.css";
 import "@/app/overlay/overlay.css";
 import "@/components/streamers.css";
 import "@/components/party-sidebar.css";
+import "@/components/host-apply.css";
 
 // Streamer watch parties: a Twitch streamer hosts, their chat watches along
 // on their own accounts, synced to the host's player. This page explains it
@@ -44,7 +46,7 @@ const GO_LIVE: { title: string; body: React.ReactNode; icon: React.ReactNode }[]
     body: (
       <>
         In the TalkAbtIT pop-up, link your Twitch account. Hosting is invite-only for now —{" "}
-        <a href="mailto:support@talkabtit.app">ask for an invite</a>.
+        <a href="#apply">apply to host</a>.
       </>
     ),
     icon: <TwitchGlyph size={38} color="currentColor" />,
@@ -134,8 +136,8 @@ export default function StreamersPage() {
     },
     {
       q: "Who can host?",
-      a: <>Hosting is invite-only while we test it. Link your Twitch account in the TalkAbtIT pop-up and email <a href="mailto:support@talkabtit.app">support@talkabtit.app</a> with your channel; once you&apos;re invited, the pop-up shows Go live and your OBS overlays.</>,
-      text: "Hosting is invite-only while we test it. Link your Twitch account in the TalkAbtIT pop-up and email support@talkabtit.app with your channel; once you're invited, the pop-up shows Go live and your OBS overlays.",
+      a: <>Hosting is invite-only while we test it. <a href="#apply">Apply to host</a> at the top of this page and link your Twitch account in the TalkAbtIT pop-up; once you&apos;re invited, the pop-up shows Go live and your OBS overlays.</>,
+      text: "Hosting is invite-only while we test it. Apply to host at the top of this page and link your Twitch account in the TalkAbtIT pop-up; once you're invited, the pop-up shows Go live and your OBS overlays.",
     },
     {
       q: "Do I have to change my OBS links for every stream?",
@@ -168,12 +170,14 @@ export default function StreamersPage() {
       <div className="glow" />
       <Nav sub />
       <main className="st">
+        {/* hero + supported platforms fill the first screen; the application starts below the fold */}
+        <div className="st-fold">
         <header className="page-hero st-hero">
           <div className="wrap">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="st-logo" src="/overlay/logo-full-watchparty-twitch.svg" alt="TalkAbtIT Watch Party for Twitch" width={1230} height={317} />
             <span className="st-kicker">
-              <TwitchGlyph size={16} /> Streamer watch parties
+              Streamer watch parties
             </span>
             <h1 className="display">
               Your show, your chat, <span className="st-accent">one play button.</span>
@@ -183,11 +187,11 @@ export default function StreamersPage() {
               your player — when you pause, they pause. Free OBS overlays put the party on your stream.
             </p>
             <div className="st-ctas">
-              <a className="st-btn" href="#obs">
-                Set up your overlays <Arrow />
+              <a className="st-btn" href="#apply" data-cta="streamers-hero-apply">
+                Apply to host <Arrow />
               </a>
-              <a className="st-btn-ghost" href={CHROME_STORE_URL} target="_blank" rel="noopener" data-cta="streamers-hero">
-                Get TalkAbtIT — free
+              <a className="st-btn-ghost" href="#obs">
+                Set up your overlays
               </a>
             </div>
             <a className="st-live-link" href="/parties/?type=twitch" data-cta="streamers-live-list">
@@ -196,6 +200,46 @@ export default function StreamersPage() {
             </a>
           </div>
         </header>
+
+        <section className="st-platforms" aria-labelledby="st-plat-title">
+          <div className="wrap">
+            <span className="st-plat-kicker" id="st-plat-title">Supported platforms</span>
+            <ul className="st-plat-row">
+              <li className="st-plat st-plat-on">
+                <span className="st-plat-logo"><TwitchGlyph size={26} color="#9146FF" /></span>
+                <span className="st-plat-name">Twitch</span>
+                <span className="st-plat-tag">Live now</span>
+              </li>
+              <li className="st-plat st-plat-soon">
+                <svg className="st-plat-logo" viewBox="0 0 28 20" aria-hidden="true">
+                  <rect y="0" width="28" height="20" rx="5.5" fill="#FF0033" />
+                  <path fill="#fff" d="M11.2 5.6v8.8l7.6-4.4z" />
+                </svg>
+                <span className="st-plat-name">YouTube</span>
+                <span className="st-plat-tag">Coming soon</span>
+              </li>
+              <li className="st-plat st-plat-soon">
+                <svg className="st-plat-logo" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="24" height="24" rx="5" fill="#53FC18" />
+                  <path fill="#0B0B0B" d="M6 5h4v4h2V7h2V5h4v6h-2v2h2v6h-4v-2h-2v-2h-2v4H6z" />
+                </svg>
+                <span className="st-plat-name">Kick</span>
+                <span className="st-plat-tag">Coming soon</span>
+              </li>
+            </ul>
+            <p className="st-plat-note">
+              TalkAbtIT isn&rsquo;t affiliated with, endorsed by or sponsored by Twitch, YouTube or Kick. Their names and
+              logos belong to their owners.
+            </p>
+          </div>
+        </section>
+        </div>
+
+        <section className="st-apply" id="apply">
+          <div className="wrap">
+            <HostApplyForm />
+          </div>
+        </section>
 
         <section className="content">
           <div className="wrap">
