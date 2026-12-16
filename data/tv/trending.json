@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15",
+  "fetchedAt": "2026-12-16",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -11,15 +11,15 @@
     },
     {
       "rank": 2,
-      "slug": "the-body",
-      "title": "The Body",
-      "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
-    },
-    {
-      "rank": 3,
       "slug": "blade-runner-2099",
       "title": "Blade Runner 2099",
       "url": "https://www.justwatch.com/us/tv-show/blade-runner-2099"
+    },
+    {
+      "rank": 3,
+      "slug": "the-body",
+      "title": "The Body",
+      "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
     },
     {
       "rank": 4,
@@ -47,33 +47,33 @@
     },
     {
       "rank": 8,
-      "slug": "12-12-12",
-      "title": "12 12 12",
-      "url": "https://www.justwatch.com/us/tv-show/12-12-12"
-    },
-    {
-      "rank": 9,
-      "slug": "the-lord-of-the-rings-the-rings-of-power",
-      "title": "The Lord of the Rings: The Rings of Power",
-      "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power"
-    },
-    {
-      "rank": 10,
       "slug": "the-gilded-age",
       "title": "The Gilded Age",
       "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
     },
     {
-      "rank": 11,
-      "slug": "the-story-of-film-an-odyssey",
-      "title": "The Story of Film: An Odyssey",
-      "url": "https://www.justwatch.com/us/tv-show/the-story-of-film-an-odyssey"
+      "rank": 9,
+      "slug": "12-12-12",
+      "title": "12 12 12",
+      "url": "https://www.justwatch.com/us/tv-show/12-12-12"
     },
     {
-      "rank": 12,
+      "rank": 10,
+      "slug": "the-lord-of-the-rings-the-rings-of-power",
+      "title": "The Lord of the Rings: The Rings of Power",
+      "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power"
+    },
+    {
+      "rank": 11,
       "slug": "percy-jackson-and-the-olympians",
       "title": "Percy Jackson and the Olympians",
       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians"
+    },
+    {
+      "rank": 12,
+      "slug": "the-story-of-film-an-odyssey",
+      "title": "The Story of Film: An Odyssey",
+      "url": "https://www.justwatch.com/us/tv-show/the-story-of-film-an-odyssey"
     }
   ]
 }
