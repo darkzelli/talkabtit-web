@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16",
+  "fetchedAt": "2026-12-17",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -47,33 +47,33 @@
     },
     {
       "rank": 8,
-      "slug": "the-gilded-age",
-      "title": "The Gilded Age",
-      "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
-    },
-    {
-      "rank": 9,
-      "slug": "12-12-12",
-      "title": "12 12 12",
-      "url": "https://www.justwatch.com/us/tv-show/12-12-12"
-    },
-    {
-      "rank": 10,
-      "slug": "the-lord-of-the-rings-the-rings-of-power",
-      "title": "The Lord of the Rings: The Rings of Power",
-      "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power"
-    },
-    {
-      "rank": 11,
       "slug": "percy-jackson-and-the-olympians",
       "title": "Percy Jackson and the Olympians",
       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians"
     },
     {
-      "rank": 12,
+      "rank": 9,
+      "slug": "the-gilded-age",
+      "title": "The Gilded Age",
+      "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
+    },
+    {
+      "rank": 10,
       "slug": "the-story-of-film-an-odyssey",
       "title": "The Story of Film: An Odyssey",
       "url": "https://www.justwatch.com/us/tv-show/the-story-of-film-an-odyssey"
+    },
+    {
+      "rank": 11,
+      "slug": "the-lord-of-the-rings-the-rings-of-power",
+      "title": "The Lord of the Rings: The Rings of Power",
+      "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power"
+    },
+    {
+      "rank": 12,
+      "slug": "12-12-12",
+      "title": "12 12 12",
+      "url": "https://www.justwatch.com/us/tv-show/12-12-12"
     }
   ]
 }
