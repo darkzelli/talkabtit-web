@@ -173,7 +173,8 @@ export default function StreamersPage() {
         {/* hero + supported platforms fill the first screen; the application starts below the fold */}
         <div className="st-fold">
         <header className="page-hero st-hero">
-          <div className="wrap">
+          <div className="wrap st-hero-grid">
+            <div className="st-hero-copy">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="st-logo" src="/overlay/logo-full-watchparty-twitch.svg" alt="TalkAbtIT Watch Party for Twitch" width={1230} height={317} />
             <span className="st-kicker">
@@ -198,6 +199,30 @@ export default function StreamersPage() {
               <span className="st-live-dot" aria-hidden="true" />
               See who&rsquo;s streaming a party right now <Arrow />
             </a>
+            </div>
+
+            {/* the streamer-party promo, 720p30 encodes of tbt.mp4: AV1 first,
+                VP9 then H.264 for browsers without it. Muted autoplay loop;
+                controls let viewers unmute */}
+            <div className="st-hero-media">
+              <video
+                className="st-hero-video"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="metadata"
+                poster="/tbt-poster.jpg"
+                width={1280}
+                height={720}
+                aria-label="TalkAbtIT streamer watch party demo"
+              >
+                <source src="/tbt-av1.webm" type='video/webm; codecs="av01.0.08M.08, opus"' />
+                <source src="/tbt-vp9.webm" type='video/webm; codecs="vp9, opus"' />
+                <source src="/tbt-h264.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
         </header>
 
