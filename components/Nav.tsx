@@ -12,8 +12,7 @@ function ExtensionIcon({ size }: { size: number }) {
 
 // The pixel "WATCH PARTY" lettering from the watch-party logos (stacked as
 // in the logo), for the nav link to streamer watch parties
-// (/streamer-party/). Fades between the Twitch logo's purple and the regular
-// logo's orange (globals.css .nav-wp).
+// (/streamer-party/). Twitch purple (globals.css .nav-wp).
 function WatchPartyWordmark() {
   return (
     <svg className="nav-wp-mark" viewBox="875 160 343 156" fill="currentColor" role="img" aria-label="Watch Party">
