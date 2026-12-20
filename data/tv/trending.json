@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18",
+  "fetchedAt": "2026-12-20",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -17,45 +17,45 @@
     },
     {
       "rank": 3,
-      "slug": "the-body",
-      "title": "The Body",
-      "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
-    },
-    {
-      "rank": 4,
-      "slug": "nocturne",
-      "title": "Nocturne",
-      "url": "https://www.justwatch.com/us/tv-show/nocturne"
-    },
-    {
-      "rank": 5,
-      "slug": "dig",
-      "title": "DIG",
-      "url": "https://www.justwatch.com/us/tv-show/dig-2026"
-    },
-    {
-      "rank": 6,
-      "slug": "yellowjackets",
-      "title": "Yellowjackets",
-      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
-    },
-    {
-      "rank": 7,
       "slug": "percy-jackson-and-the-olympians",
       "title": "Percy Jackson and the Olympians",
       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians"
     },
     {
-      "rank": 8,
-      "slug": "mobland",
-      "title": "MobLand",
-      "url": "https://www.justwatch.com/us/tv-show/mobland"
+      "rank": 4,
+      "slug": "the-body",
+      "title": "The Body",
+      "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
     },
     {
-      "rank": 9,
+      "rank": 5,
+      "slug": "nocturne",
+      "title": "Nocturne",
+      "url": "https://www.justwatch.com/us/tv-show/nocturne"
+    },
+    {
+      "rank": 6,
+      "slug": "dig",
+      "title": "DIG",
+      "url": "https://www.justwatch.com/us/tv-show/dig-2026"
+    },
+    {
+      "rank": 7,
+      "slug": "yellowjackets",
+      "title": "Yellowjackets",
+      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
+    },
+    {
+      "rank": 8,
       "slug": "the-story-of-film-an-odyssey",
       "title": "The Story of Film: An Odyssey",
       "url": "https://www.justwatch.com/us/tv-show/the-story-of-film-an-odyssey"
+    },
+    {
+      "rank": 9,
+      "slug": "mobland",
+      "title": "MobLand",
+      "url": "https://www.justwatch.com/us/tv-show/mobland"
     },
     {
       "rank": 10,
@@ -65,9 +65,9 @@
     },
     {
       "rank": 11,
-      "slug": "the-lord-of-the-rings-the-rings-of-power",
-      "title": "The Lord of the Rings: The Rings of Power",
-      "url": "https://www.justwatch.com/us/tv-show/the-lord-of-the-rings-the-rings-of-power"
+      "slug": "only-murders-in-the-building",
+      "title": "Only Murders in the Building",
+      "url": "https://www.justwatch.com/us/tv-show/only-murders-in-the-building"
     },
     {
       "rank": 12,
