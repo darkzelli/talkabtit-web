@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20",
+  "fetchedAt": "2026-12-21",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -41,27 +41,27 @@
     },
     {
       "rank": 7,
-      "slug": "yellowjackets",
-      "title": "Yellowjackets",
-      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
-    },
-    {
-      "rank": 8,
       "slug": "the-story-of-film-an-odyssey",
       "title": "The Story of Film: An Odyssey",
       "url": "https://www.justwatch.com/us/tv-show/the-story-of-film-an-odyssey"
     },
     {
-      "rank": 9,
-      "slug": "mobland",
-      "title": "MobLand",
-      "url": "https://www.justwatch.com/us/tv-show/mobland"
+      "rank": 8,
+      "slug": "yellowjackets",
+      "title": "Yellowjackets",
+      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
     },
     {
-      "rank": 10,
+      "rank": 9,
       "slug": "the-gilded-age",
       "title": "The Gilded Age",
       "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
+    },
+    {
+      "rank": 10,
+      "slug": "mobland",
+      "title": "MobLand",
+      "url": "https://www.justwatch.com/us/tv-show/mobland"
     },
     {
       "rank": 11,
