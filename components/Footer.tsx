@@ -4,10 +4,10 @@
 // the footer is on every page, the service pages also cross-link each other.
 const SERVICE_LINKS = [
   { href: "/netflix/", label: "Netflix comments" },
-  { href: "/hulu/", label: "Hulu comments" },
-  { href: "/disney-plus/", label: "Disney+ comments" },
-  { href: "/hbo-max/", label: "HBO Max comments" },
-  { href: "/paramount-plus/", label: "Paramount+ comments" },
+  { href: "/hulu/", label: "Hulu comments (soon)" },
+  { href: "/disney-plus/", label: "Disney+ comments (soon)" },
+  { href: "/hbo-max/", label: "HBO Max comments (soon)" },
+  { href: "/paramount-plus/", label: "Paramount+ comments (soon)" },
   { href: "/crunchyroll/", label: "Crunchyroll comments" },
 ];
 

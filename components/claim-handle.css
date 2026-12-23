@@ -1,0 +1,163 @@
+/* ---- hero claim bar (components/ClaimHandle.tsx): sits under the browser
+   demo at the demo's width, in the demo card's dark pill with the site's red
+   gradient button ---- */
+/* the hero wrap passes pointer events through to the logo layer
+   (globals.css), so the claim bar has to take them back */
+.hero .wrap .claim { pointer-events: auto; }
+.claim {
+  width: 100%; max-width: min(44vw, 645px);
+  margin: 26px auto 0; text-align: left;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.claim-bar {
+  display: flex; align-items: center; gap: 8px;
+  height: 62px; padding: 0 7px 0 22px; border-radius: 999px;
+  background: #1c1d21; border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 60px rgba(237, 61, 35, 0.12);
+  transition: border-color 0.15s ease;
+}
+.claim-bar.tone-dim { border-color: rgba(255, 255, 255, 0.22); }
+.claim-bar.tone-good { border-color: rgba(74, 222, 128, 0.55); }
+.claim-bar.tone-bad { border-color: rgba(237, 61, 35, 0.6); }
+.claim-bar.tone-email { border-color: rgba(255, 185, 31, 0.5); }
+/* desktop: the field is part of the pill; on phones it becomes the pill and the
+   button drops below it */
+.claim-field { display: contents; }
+.claim-intro { display: none; }
+.claim-at { font-size: 19px; font-weight: 700; color: rgba(255, 255, 255, 0.5); cursor: text; }
+.claim-bar input {
+  flex: 1; min-width: 0; height: 100%;
+  background: transparent; border: 0; outline: none;
+  color: var(--text); font-family: inherit; font-size: 18px; font-weight: 600;
+}
+.claim-bar input[type="email"] { font-size: 17px; font-weight: 500; }
+.claim-bar input::placeholder { color: rgba(255, 255, 255, 0.38); font-weight: 500; }
+.claim-chip {
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+  padding: 6px 11px; border-radius: 999px;
+  color: #C9CED8; background: rgba(255, 255, 255, 0.08);
+}
+.claim-chip.tone-good { color: #4ADE80; background: rgba(74, 222, 128, 0.12); }
+.claim-chip.tone-bad { color: #FF7A66; background: rgba(237, 61, 35, 0.14); }
+.claim-chip-handle {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 12px;
+  border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: rgba(255, 185, 31, 0.14); color: var(--gold);
+  font-family: inherit; font-size: 14px; font-weight: 700;
+}
+.claim-chip-handle:hover { background: rgba(255, 185, 31, 0.22); }
+.claim-go {
+  flex: 0 0 auto; height: 48px; padding: 0 24px;
+  border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  background: linear-gradient(120deg, var(--red), var(--red-deep)); color: #fff;
+  font-family: inherit; font-size: 16px; font-weight: 700;
+  box-shadow: 0 8px 28px rgba(237, 61, 35, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.claim-go:hover { transform: translateY(-1px); box-shadow: 0 10px 34px rgba(237, 61, 35, 0.5); }
+.claim-go[aria-disabled="true"] { opacity: 0.55; cursor: default; }
+.claim-go[aria-disabled="true"]:hover { transform: none; box-shadow: 0 8px 28px rgba(237, 61, 35, 0.35); }
+.claim-go:disabled { opacity: 0.7; cursor: progress; }
+.claim-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.claim-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 22px; }
+.claim-hint {
+  margin: 0; flex: 1; min-width: 0;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; line-height: 1.4; color: var(--text-dim);
+}
+.claim-hint > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.claim-hint.tone-gold { color: var(--gold); font-weight: 600; }
+.claim-hint.tone-good { color: #4ADE80; }
+.claim-hint.tone-bad { color: #FF7A66; }
+.claim-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: var(--gold); }
+@media (prefers-reduced-motion: no-preference) {
+  .claim-dot { animation: claim-dot 1.8s ease-out infinite; }
+}
+@keyframes claim-dot {
+  0% { box-shadow: 0 0 0 0 rgba(255, 185, 31, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 185, 31, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 185, 31, 0); }
+}
+.claim-skip { font-size: 14px; color: var(--text-dim); text-decoration: none; white-space: nowrap; }
+.claim-skip:hover { color: var(--text); }
+
+/* held: today's CTA row shape (text left, store button right) + a steps strip */
+.claim-done-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.claim-done-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.claim-done-title p {
+  margin: 0; color: #fff; font-size: 22px; font-weight: 700;
+  letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere;
+}
+.claim-check {
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 185, 31, 0.14); color: var(--gold);
+}
+.claim-handle-gold { color: var(--gold); text-shadow: 0 0 24px rgba(255, 185, 31, 0.35); }
+.claim-store { flex-shrink: 0; }
+.claim-steps {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding: 12px 18px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13.5px; color: var(--text-dim);
+}
+.claim-steps-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.claim-steps strong, .claim-email { color: var(--text); }
+.claim-email { overflow-wrap: anywhere; }
+.claim-sep { color: #5C6270; }
+.claim-until { color: var(--gold); font-weight: 600; white-space: nowrap; }
+.claim-existing { margin: 0; text-align: center; font-size: 13.5px; line-height: 1.5; color: var(--text-dim); }
+.claim-reset {
+  align-self: center; background: none; border: 0; padding: 4px 8px; cursor: pointer;
+  color: #6B7280; font-family: inherit; font-size: 13px; text-decoration: underline;
+}
+.claim-reset:hover { color: var(--text-dim); }
+.claim-touch-only { display: none; }
+
+@media (max-width: 860px) {
+  .claim { max-width: none; }
+}
+@media (max-width: 560px) {
+  /* phone: a card with a heading, the pill field, then a full-width button */
+  .claim {
+    margin-top: 22px; gap: 10px; text-align: center;
+    padding: 18px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.04);
+  }
+  .claim-intro { display: block; margin-bottom: 2px; }
+  .claim-intro-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); }
+  .claim-intro-sub { margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-dim); }
+  .claim-bar {
+    flex-direction: column; align-items: stretch; gap: 10px;
+    height: auto; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  }
+  .claim-field {
+    display: flex; align-items: center; gap: 4px;
+    height: 46px; padding: 0 6px 0 16px; border-radius: 999px; text-align: left;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: border-color 0.15s ease;
+  }
+  .claim-bar.tone-dim .claim-field { border-color: rgba(255, 255, 255, 0.22); }
+  .claim-bar.tone-good .claim-field { border-color: rgba(74, 222, 128, 0.55); }
+  .claim-bar.tone-bad .claim-field { border-color: rgba(237, 61, 35, 0.6); }
+  .claim-bar.tone-email .claim-field { border-color: rgba(255, 185, 31, 0.5); }
+  .claim-at { font-size: 16px; }
+  .claim-bar input { font-size: 16px; } /* 16px stops iOS zooming on focus */
+  .claim-chip { font-size: 12px; padding: 5px 10px; }
+  .claim-chip-handle { height: 32px; font-size: 13.5px; margin-left: -10px; }
+  .claim-go { width: 100%; height: 46px; font-size: 15px; }
+  .claim-hint.is-idle { display: none; } /* the card's subtext already says it */
+  .claim-dot { display: none; }
+  .claim-foot { flex-direction: column; align-items: center; gap: 8px; padding: 0 8px; text-align: center; }
+  .claim-hint { justify-content: center; }
+  .claim-hint > span:last-child { white-space: normal; }
+  .claim-done-row { flex-direction: column; text-align: center; }
+  .claim-done-title p { font-size: 20px; }
+}
+
+/* phones can't install a Chrome extension: hide the store links here like the
+   rest of the site does, and say where to install instead */
+@media (hover: none) and (pointer: coarse) {
+  .claim-store, .claim-skip { display: none; }
+  .claim-touch-only { display: inline; }
+}

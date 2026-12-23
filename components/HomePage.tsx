@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Features from "@/components/Features";
+import ServiceRoadmap from "@/components/ServiceRoadmap";
 import Customize from "@/components/Customize";
 import HowItWorks from "@/components/HowItWorks";
 import WatchParties from "@/components/WatchParties";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <main>
         <Hero />
         <Features />
+        <ServiceRoadmap />
         <WatchParties />
         <Customize />
         <HowItWorks />
