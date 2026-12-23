@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-22",
+  "fetchedAt": "2026-12-23",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -29,15 +29,15 @@
     },
     {
       "rank": 5,
-      "slug": "dig",
-      "title": "DIG",
-      "url": "https://www.justwatch.com/us/tv-show/dig-2026"
-    },
-    {
-      "rank": 6,
       "slug": "the-story-of-film-an-odyssey",
       "title": "The Story of Film: An Odyssey",
       "url": "https://www.justwatch.com/us/tv-show/the-story-of-film-an-odyssey"
+    },
+    {
+      "rank": 6,
+      "slug": "dig",
+      "title": "DIG",
+      "url": "https://www.justwatch.com/us/tv-show/dig-2026"
     },
     {
       "rank": 7,
@@ -47,15 +47,15 @@
     },
     {
       "rank": 8,
-      "slug": "yellowjackets",
-      "title": "Yellowjackets",
-      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
-    },
-    {
-      "rank": 9,
       "slug": "the-gilded-age",
       "title": "The Gilded Age",
       "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
+    },
+    {
+      "rank": 9,
+      "slug": "yellowjackets",
+      "title": "Yellowjackets",
+      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
     },
     {
       "rank": 10,
