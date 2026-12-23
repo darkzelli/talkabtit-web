@@ -14,7 +14,7 @@ export const SITE_TAGLINE =
   "A comment section for streaming services";
 
 export const SITE_DESCRIPTION =
-  "No one to watch with? TalkAbtIT adds a time-stamped comment section to Netflix, Hulu, Disney+, HBO Max, Paramount+, and Crunchyroll. Free for Chrome.";
+  "No one to watch with? TalkAbtIT adds a time-stamped comment section to Netflix and Crunchyroll, with more services coming soon. Free for Chrome.";
 
 // Chrome Web Store listing for the extension — the single source of truth for
 // every "Get TalkAbtIT" button.

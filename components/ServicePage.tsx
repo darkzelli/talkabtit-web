@@ -5,6 +5,7 @@ import { PlayerCard } from "@/components/Features";
 import FaqList, { type Faq, faqPageJsonLd } from "@/components/FaqList";
 import MobileReminder from "@/components/MobileReminder";
 import { CHROME_STORE_URL, SITE_URL } from "@/lib/seo";
+import { isLive } from "@/lib/services";
 
 // One landing page per streaming service (/netflix/, /hulu/, …), each built
 // around its own query family ("netflix comment section", "crunchyroll
@@ -57,6 +58,15 @@ export default function ServicePage({ service }: { service: ServiceConfig }) {
               <h1 className="display">
                 A <span className="accent">comment section</span> for {service.name}.
               </h1>
+              {!isLive(service.slug) && (
+                <div className="svc-soon">
+                  <span className="svc-soon-pill">Coming soon to {service.name}</span>
+                  <p>
+                    TalkAbtIT is live on <a href="/netflix/">Netflix</a> and <a href="/crunchyroll/">Crunchyroll</a> right
+                    now. {service.name} is next on the list.
+                  </p>
+                </div>
+              )}
             </div>
             <PlayerCard />
           </div>

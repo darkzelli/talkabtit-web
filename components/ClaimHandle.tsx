@@ -201,6 +201,10 @@ export default function ClaimHandle() {
           </span>
           <span className="claim-until">Held until {fmtDate(held.expires)}</span>
         </div>
+        <p className="claim-existing">
+          Already have an account? Open TalkAbtIT and change your username to{" "}
+          <span className="claim-handle-gold">@{held.handle}</span>.
+        </p>
         <button type="button" className="claim-reset" onClick={reset}>
           Pick a different one
         </button>
@@ -238,61 +242,68 @@ export default function ClaimHandle() {
 
   return (
     <div className="claim">
+      {/* phone-only card heading (claim-handle.css shows it at 560px and below) */}
+      <div className="claim-intro">
+        <p className="claim-intro-title">Claim your @ before someone else does</p>
+        <p className="claim-intro-sub">Usernames are first-come. Hold yours for 7 days and install on your computer later.</p>
+      </div>
       <form className={`claim-bar tone-${onEmailStep && !emailError ? "email" : tone}`} onSubmit={submit} noValidate>
-        {onEmailStep ? (
-          <>
-            <button
-              type="button"
-              className="claim-chip-handle"
-              onClick={() => {
-                setStep("handle");
-                setEmailError("");
-              }}
-              aria-label={`Change username @${handle}`}
-            >
-              @{handle}
-            </button>
-            <input
-              ref={emailInput}
-              type="email"
-              name="email"
-              aria-label="Your email"
-              placeholder="your email, to hold it 7 days"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                setEmailError("");
-              }}
-            />
-          </>
-        ) : (
-          <>
-            <label htmlFor="claim-handle" className="claim-at">
-              @
-            </label>
-            <input
-              id="claim-handle"
-              name="handle"
-              aria-label="Pick your username"
-              placeholder="claim your username"
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              maxLength={17}
-              value={handle}
-              onChange={onHandle}
-            />
-            {chip && <span className={`claim-chip tone-${tone}`}>{chip}</span>}
-          </>
-        )}
+        <div className="claim-field">
+          {onEmailStep ? (
+            <>
+              <button
+                type="button"
+                className="claim-chip-handle"
+                onClick={() => {
+                  setStep("handle");
+                  setEmailError("");
+                }}
+                aria-label={`Change username @${handle}`}
+              >
+                @{handle}
+              </button>
+              <input
+                ref={emailInput}
+                type="email"
+                name="email"
+                aria-label="Your email"
+                placeholder="your email, to hold it 7 days"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setEmailError("");
+                }}
+              />
+            </>
+          ) : (
+            <>
+              <label htmlFor="claim-handle" className="claim-at">
+                @
+              </label>
+              <input
+                id="claim-handle"
+                name="handle"
+                aria-label="Pick your username"
+                placeholder="claim your username"
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                maxLength={17}
+                value={handle}
+                onChange={onHandle}
+              />
+              {chip && <span className={`claim-chip tone-${tone}`}>{chip}</span>}
+            </>
+          )}
+        </div>
         <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="claim-honey" aria-hidden="true" />
         <button type="submit" className="claim-go" disabled={sending} aria-disabled={!ready}>
           {sending ? "Holding…" : onEmailStep ? "Hold it" : check === "available" ? "Claim" : "Claim it"}
         </button>
       </form>
       <div className="claim-foot">
-        <p className={`claim-hint tone-${tone}`} aria-live="polite">
+        <p className={`claim-hint tone-${tone}${!onEmailStep && check === "idle" ? " is-idle" : ""}`} aria-live="polite">
           {!onEmailStep && check === "idle" && <span className="claim-dot" aria-hidden="true" />}
           <span>{hint}</span>
         </p>

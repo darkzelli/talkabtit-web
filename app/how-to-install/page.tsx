@@ -10,7 +10,7 @@ import { CHROME_STORE_URL, SITE_NAME, SITE_URL, pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "How to Install",
   description:
-    "Install TalkAbtIT in a minute: add it from the Chrome Web Store, sign in, open Netflix, Hulu, Disney+, HBO Max, Paramount+, or Crunchyroll, and press play.",
+    "Install TalkAbtIT in a minute: add it from the Chrome Web Store, sign in, open Netflix or Crunchyroll, and press play.",
   path: "/how-to-install/",
   social: { title: `How to Install — ${SITE_NAME}`, description: "Step-by-step: add TalkAbtIT to Chrome, sign in, and open the comment section on your first episode." },
 });
@@ -97,7 +97,7 @@ const howToJsonLd = {
   "@id": `${SITE_URL}/how-to-install/#howto`,
   name: `How to install ${SITE_NAME}`,
   description:
-    "Add the TalkAbtIT Chrome extension, sign in, and open the comment section on Netflix, Hulu, Disney+, HBO Max, Paramount+, or Crunchyroll.",
+    "Add the TalkAbtIT Chrome extension, sign in, and open the comment section on Netflix or Crunchyroll.",
   totalTime: "PT2M",
   tool: [{ "@type": "HowToTool", name: "Google Chrome or another Chromium browser" }],
   about: { "@id": `${SITE_URL}/#organization` },
