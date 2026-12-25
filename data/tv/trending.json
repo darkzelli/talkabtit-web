@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24",
+  "fetchedAt": "2026-12-25",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -35,9 +35,9 @@
     },
     {
       "rank": 6,
-      "slug": "dig",
-      "title": "DIG",
-      "url": "https://www.justwatch.com/us/tv-show/dig-2026"
+      "slug": "only-murders-in-the-building",
+      "title": "Only Murders in the Building",
+      "url": "https://www.justwatch.com/us/tv-show/only-murders-in-the-building"
     },
     {
       "rank": 7,
@@ -47,9 +47,9 @@
     },
     {
       "rank": 8,
-      "slug": "only-murders-in-the-building",
-      "title": "Only Murders in the Building",
-      "url": "https://www.justwatch.com/us/tv-show/only-murders-in-the-building"
+      "slug": "dig",
+      "title": "DIG",
+      "url": "https://www.justwatch.com/us/tv-show/dig-2026"
     },
     {
       "rank": 9,
