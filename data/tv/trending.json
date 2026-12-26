@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-25",
+  "fetchedAt": "2026-12-26",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -53,9 +53,9 @@
     },
     {
       "rank": 9,
-      "slug": "the-body",
-      "title": "The Body",
-      "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
+      "slug": "bad-monkey",
+      "title": "Bad Monkey",
+      "url": "https://www.justwatch.com/us/tv-show/bad-monkey"
     },
     {
       "rank": 10,
@@ -65,9 +65,9 @@
     },
     {
       "rank": 11,
-      "slug": "bad-monkey",
-      "title": "Bad Monkey",
-      "url": "https://www.justwatch.com/us/tv-show/bad-monkey"
+      "slug": "the-body",
+      "title": "The Body",
+      "url": "https://www.justwatch.com/us/tv-show/the-body-2026"
     },
     {
       "rank": 12,
