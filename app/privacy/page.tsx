@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           <div className="wrap">
             <span className="kicker">Legal</span>
             <h1 className="display">Privacy Policy</h1>
-            <p className="updated">Last updated: December 16, 2026</p>
+            <p className="updated">Last updated: December 27, 2026</p>
           </div>
         </header>
 
@@ -140,6 +140,18 @@ export default function PrivacyPage() {
                 withdraw consent, we delete the Google Analytics and Reddit
                 cookies stored for our website. You can also block or delete
                 cookies in your browser settings.
+              </p>
+              <p>
+                Separately from those tools, when you hold a username on our
+                website or click through to the Chrome Web Store, we record on
+                our own servers how you found us: the page you first opened on
+                talkabtit.app, the address of the site that linked you there
+                (without any search terms or other query details), and any
+                campaign tags in the link you followed. For store clicks we also
+                record which button you clicked and on which page. This uses no
+                cookie and isn&apos;t stored with your IP address; your browser
+                keeps the details in session storage until you close the tab.
+                We use it only to learn which places send us visitors.
               </p>
 
               <h2>Information we do not collect</h2>

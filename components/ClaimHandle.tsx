@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { CHROME_STORE_URL, SITE_URL } from "@/lib/seo";
 import { callRpc, formsubmitPing, isEmail } from "@/lib/forms";
+import { attributionParams } from "@/lib/attribution";
 import "./claim-handle.css";
 
 // The hero's claim bar: type a handle, see live whether it's free, hold it for
@@ -133,7 +134,7 @@ export default function ClaimHandle() {
     setEmailError("");
     track("claim_submit");
     try {
-      const expires = String(await callRpc("reserve_handle", { p_handle: handle, p_email: m }));
+      const expires = String(await callRpc("reserve_handle", { p_handle: handle, p_email: m, ...attributionParams() }));
       const h: Held = { handle, email: m, expires };
       saveHeld(h);
       setHeld(h);

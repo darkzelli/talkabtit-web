@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
+import AttributionTracker from "@/components/AttributionTracker";
 import CookieBanner from "@/components/CookieBanner";
 import { consentScript } from "@/lib/consent";
 import {
@@ -134,6 +135,7 @@ export default function RootLayout({
       <body>
         {children}
         <CookieBanner />
+        <AttributionTracker />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
