@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-28",
+  "fetchedAt": "2026-12-29",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -17,15 +17,15 @@
     },
     {
       "rank": 3,
-      "slug": "blade-runner-2099",
-      "title": "Blade Runner 2099",
-      "url": "https://www.justwatch.com/us/tv-show/blade-runner-2099"
-    },
-    {
-      "rank": 4,
       "slug": "percy-jackson-and-the-olympians",
       "title": "Percy Jackson and the Olympians",
       "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians"
+    },
+    {
+      "rank": 4,
+      "slug": "blade-runner-2099",
+      "title": "Blade Runner 2099",
+      "url": "https://www.justwatch.com/us/tv-show/blade-runner-2099"
     },
     {
       "rank": 5,
