@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30",
+  "fetchedAt": "2026-12-31",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -29,15 +29,15 @@
     },
     {
       "rank": 5,
-      "slug": "blade-runner-2099",
-      "title": "Blade Runner 2099",
-      "url": "https://www.justwatch.com/us/tv-show/blade-runner-2099"
-    },
-    {
-      "rank": 6,
       "slug": "only-murders-in-the-building",
       "title": "Only Murders in the Building",
       "url": "https://www.justwatch.com/us/tv-show/only-murders-in-the-building"
+    },
+    {
+      "rank": 6,
+      "slug": "blade-runner-2099",
+      "title": "Blade Runner 2099",
+      "url": "https://www.justwatch.com/us/tv-show/blade-runner-2099"
     },
     {
       "rank": 7,
@@ -53,15 +53,15 @@
     },
     {
       "rank": 9,
-      "slug": "yellowjackets",
-      "title": "Yellowjackets",
-      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
+      "slug": "harry-potter",
+      "title": "Harry Potter",
+      "url": "https://www.justwatch.com/us/tv-show/untitled-harry-potter-series"
     },
     {
       "rank": 10,
-      "slug": "dig",
-      "title": "DIG",
-      "url": "https://www.justwatch.com/us/tv-show/dig-2026"
+      "slug": "yellowjackets",
+      "title": "Yellowjackets",
+      "url": "https://www.justwatch.com/us/tv-show/yellowjackets"
     },
     {
       "rank": 11,
@@ -71,9 +71,9 @@
     },
     {
       "rank": 12,
-      "slug": "harry-potter",
-      "title": "Harry Potter",
-      "url": "https://www.justwatch.com/us/tv-show/untitled-harry-potter-series"
+      "slug": "dig",
+      "title": "DIG",
+      "url": "https://www.justwatch.com/us/tv-show/dig-2026"
     }
   ]
 }
