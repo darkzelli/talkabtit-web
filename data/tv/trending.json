@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31",
+  "fetchedAt": "2027-01-01",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -23,15 +23,15 @@
     },
     {
       "rank": 4,
-      "slug": "nocturne",
-      "title": "Nocturne",
-      "url": "https://www.justwatch.com/us/tv-show/nocturne"
-    },
-    {
-      "rank": 5,
       "slug": "only-murders-in-the-building",
       "title": "Only Murders in the Building",
       "url": "https://www.justwatch.com/us/tv-show/only-murders-in-the-building"
+    },
+    {
+      "rank": 5,
+      "slug": "nocturne",
+      "title": "Nocturne",
+      "url": "https://www.justwatch.com/us/tv-show/nocturne"
     },
     {
       "rank": 6,
@@ -41,15 +41,15 @@
     },
     {
       "rank": 7,
-      "slug": "the-gilded-age",
-      "title": "The Gilded Age",
-      "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
-    },
-    {
-      "rank": 8,
       "slug": "bad-monkey",
       "title": "Bad Monkey",
       "url": "https://www.justwatch.com/us/tv-show/bad-monkey"
+    },
+    {
+      "rank": 8,
+      "slug": "the-gilded-age",
+      "title": "The Gilded Age",
+      "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
     },
     {
       "rank": 9,
