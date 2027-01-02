@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2027-01-01",
+  "fetchedAt": "2027-01-02",
   "source": "JustWatch",
   "sourceUrl": "https://www.justwatch.com/us",
   "shows": [
@@ -17,15 +17,15 @@
     },
     {
       "rank": 3,
-      "slug": "percy-jackson-and-the-olympians",
-      "title": "Percy Jackson and the Olympians",
-      "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians"
-    },
-    {
-      "rank": 4,
       "slug": "only-murders-in-the-building",
       "title": "Only Murders in the Building",
       "url": "https://www.justwatch.com/us/tv-show/only-murders-in-the-building"
+    },
+    {
+      "rank": 4,
+      "slug": "percy-jackson-and-the-olympians",
+      "title": "Percy Jackson and the Olympians",
+      "url": "https://www.justwatch.com/us/tv-show/percy-jackson-and-the-olympians"
     },
     {
       "rank": 5,
@@ -35,9 +35,9 @@
     },
     {
       "rank": 6,
-      "slug": "blade-runner-2099",
-      "title": "Blade Runner 2099",
-      "url": "https://www.justwatch.com/us/tv-show/blade-runner-2099"
+      "slug": "harry-potter",
+      "title": "Harry Potter",
+      "url": "https://www.justwatch.com/us/tv-show/untitled-harry-potter-series"
     },
     {
       "rank": 7,
@@ -47,15 +47,15 @@
     },
     {
       "rank": 8,
-      "slug": "the-gilded-age",
-      "title": "The Gilded Age",
-      "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
+      "slug": "blade-runner-2099",
+      "title": "Blade Runner 2099",
+      "url": "https://www.justwatch.com/us/tv-show/blade-runner-2099"
     },
     {
       "rank": 9,
-      "slug": "harry-potter",
-      "title": "Harry Potter",
-      "url": "https://www.justwatch.com/us/tv-show/untitled-harry-potter-series"
+      "slug": "the-gilded-age",
+      "title": "The Gilded Age",
+      "url": "https://www.justwatch.com/us/tv-show/the-gilded-age"
     },
     {
       "rank": 10,
